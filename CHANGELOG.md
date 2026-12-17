@@ -5,4 +5,5 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 ## [Unreleased]
 
 ### Added
+
 - Provider generated from the Terraform provider with pulumi-terraform-bridge; npm, PyPI, NuGet and Go packages.
