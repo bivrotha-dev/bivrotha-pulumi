@@ -16,6 +16,7 @@ const flag = new bivrotha.Flag("checkout", {
 ```
 
 Configuration: `bivrotha:baseUrl`, `bivrotha:org`, `bivrotha:token` (secret), or the env vars `BIVROTHA_API_URL`, `BIVROTHA_ORG`, `BIVROTHA_API_TOKEN`.
+`bivrotha:configApproval` (env `BIVROTHA_CONFIG_APPROVAL`) is sent as `x-config-approval`: the id of an approved config request, needed for sensitive kinds when the org requires four eyes. `bivrotha:confirmEnvironment` (env `BIVROTHA_CONFIRM_ENV`) is sent as `x-confirm-environment`.
 
 ## Build
 
