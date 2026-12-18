@@ -15,7 +15,8 @@ const flag = new bivrotha.Flag("checkout", {
 });
 ```
 
-Configuration: `bivrotha:baseUrl`, `bivrotha:org`, `bivrotha:token` (secret), or the env vars `BIVROTHA_API_URL`, `BIVROTHA_ORG`, `BIVROTHA_API_TOKEN`.
+Configuration: `bivrotha:baseUrl`, `bivrotha:org`, `bivrotha:token` (secret), `bivrotha:approvalId`, or the env vars `BIVROTHA_API_URL`, `BIVROTHA_ORG`,
+`BIVROTHA_TOKEN` (`BIVROTHA_API_TOKEN` and `NET_*` still work) and `BIVROTHA_CONFIG_APPROVAL`.
 
 ## Build
 
