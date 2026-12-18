@@ -34,11 +34,13 @@ func Provider() tfbridge.ProviderInfo {
 		Version:           Version,
 		MetadataInfo:      tfbridge.NewProviderMetadata(metadata),
 		Config: map[string]*tfbridge.SchemaInfo{
-			"token":    {Default: &tfbridge.DefaultInfo{EnvVars: []string{"BIVROTHA_TOKEN", "BIVROTHA_API_TOKEN", "NET_API_TOKEN"}}, Secret: tfbridge.True()},
-			"base_url": {Default: &tfbridge.DefaultInfo{EnvVars: []string{"BIVROTHA_API_URL", "NET_API_URL"}}},
-			"org":      {Default: &tfbridge.DefaultInfo{EnvVars: []string{"BIVROTHA_ORG", "NET_ORG"}}},
-			// approved config approval id, sent as x-config-approval (CFG-8)
-			"approval_id": {Default: &tfbridge.DefaultInfo{EnvVars: []string{"BIVROTHA_CONFIG_APPROVAL"}}},
+			"token":               {Default: &tfbridge.DefaultInfo{EnvVars: []string{"BIVROTHA_TOKEN", "BIVROTHA_API_TOKEN", "NET_API_TOKEN"}}, Secret: tfbridge.True()},
+			"base_url":            {Default: &tfbridge.DefaultInfo{EnvVars: []string{"BIVROTHA_API_URL", "NET_API_URL"}}},
+			"org":                 {Default: &tfbridge.DefaultInfo{EnvVars: []string{"BIVROTHA_ORG", "NET_ORG"}}},
+			"confirm_environment": {Default: &tfbridge.DefaultInfo{EnvVars: []string{"BIVROTHA_CONFIRM_ENV"}}},
+			// approved config approval id, sent as x-config-approval (CFG-8); config_approval is an alias
+			"approval_id":     {Default: &tfbridge.DefaultInfo{EnvVars: []string{"BIVROTHA_CONFIG_APPROVAL"}}},
+			"config_approval": {},
 		},
 		JavaScript: &tfbridge.JavaScriptInfo{PackageName: "@bivrotha/pulumi", RespectSchemaVersion: true},
 		Python:     &tfbridge.PythonInfo{PackageName: "pulumi_bivrotha", RespectSchemaVersion: true},
