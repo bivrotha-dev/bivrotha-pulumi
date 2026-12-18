@@ -13,6 +13,10 @@ const flag = new bivrotha.Flag("checkout", {
   enabled: true,
   defaultVariant: "control",
 });
+
+// lookalikes (docs/lookalikes.md): k is rejected below 50, never clamped
+new bivrotha.LookalikeConfig("lookalikes", { k: 200, horizonDays: 30, networkOptIn: false });
+new bivrotha.LookalikeSeed("vips", { name: "vips", source: "segment", ref: "<audience id>" });
 ```
 
 Configuration: `bivrotha:baseUrl`, `bivrotha:org`, `bivrotha:token` (secret), `bivrotha:approvalId`, or the env vars `BIVROTHA_API_URL`, `BIVROTHA_ORG`,
