@@ -1781,6 +1781,48 @@
                 "type": "object"
             }
         },
+        "bivrotha:index/milestones:Milestones": {
+            "properties": {
+                "milestones": {
+                    "type": "string",
+                    "description": "JSON list, in stage order, of {key, event, where, aspect, stageValue, scope}."
+                },
+                "stageAspect": {
+                    "type": "string",
+                    "description": "An enum aspect that holds the stage, e.g. account.onboarding_stage."
+                }
+            },
+            "required": [
+                "milestones"
+            ],
+            "inputProperties": {
+                "milestones": {
+                    "type": "string",
+                    "description": "JSON list, in stage order, of {key, event, where, aspect, stageValue, scope}."
+                },
+                "stageAspect": {
+                    "type": "string",
+                    "description": "An enum aspect that holds the stage, e.g. account.onboarding_stage."
+                }
+            },
+            "requiredInputs": [
+                "milestones"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Milestones resources.\n",
+                "properties": {
+                    "milestones": {
+                        "type": "string",
+                        "description": "JSON list, in stage order, of {key, event, where, aspect, stageValue, scope}."
+                    },
+                    "stageAspect": {
+                        "type": "string",
+                        "description": "An enum aspect that holds the stage, e.g. account.onboarding_stage."
+                    }
+                },
+                "type": "object"
+            }
+        },
         "bivrotha:index/prediction:Prediction": {
             "properties": {
                 "epochs": {

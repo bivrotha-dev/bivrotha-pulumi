@@ -88,6 +88,9 @@
                     }
                 }
             },
+            "bivrotha_milestones": {
+                "current": "bivrotha:index/milestones:Milestones"
+            },
             "bivrotha_prediction": {
                 "current": "bivrotha:index/prediction:Prediction",
                 "fields": {
@@ -246,6 +249,7 @@
             "bivrotha_lookalike_seed": {},
             "bivrotha_member": {},
             "bivrotha_member_policy": {},
+            "bivrotha_milestones": {},
             "bivrotha_prediction": {},
             "bivrotha_preference_centre": {},
             "bivrotha_preference_definition": {},
