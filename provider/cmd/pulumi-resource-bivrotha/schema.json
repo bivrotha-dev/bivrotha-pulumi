@@ -1651,7 +1651,7 @@
                 },
                 "role": {
                     "type": "string",
-                    "description": "owner, admin, analyst, developer, approver or viewer."
+                    "description": "owner, admin, analyst, developer, approver, viewer or billing."
                 }
             },
             "required": [
@@ -1673,7 +1673,7 @@
                 },
                 "role": {
                     "type": "string",
-                    "description": "owner, admin, analyst, developer, approver or viewer."
+                    "description": "owner, admin, analyst, developer, approver, viewer or billing."
                 }
             },
             "requiredInputs": [
@@ -1697,7 +1697,7 @@
                     },
                     "role": {
                         "type": "string",
-                        "description": "owner, admin, analyst, developer, approver or viewer."
+                        "description": "owner, admin, analyst, developer, approver, viewer or billing."
                     }
                 },
                 "type": "object"
