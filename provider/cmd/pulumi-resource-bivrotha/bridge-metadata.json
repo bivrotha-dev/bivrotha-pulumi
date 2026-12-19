@@ -32,6 +32,20 @@
             "bivrotha_consent_settings": {
                 "current": "bivrotha:index/consentSettings:ConsentSettings"
             },
+            "bivrotha_custom_aspect": {
+                "current": "bivrotha:index/customAspect:CustomAspect",
+                "fields": {
+                    "purposes": {
+                        "maxItemsOne": false
+                    },
+                    "sources": {
+                        "maxItemsOne": false
+                    },
+                    "values": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "bivrotha_destination": {
                 "current": "bivrotha:index/destination:Destination"
             },
@@ -212,6 +226,7 @@
             "bivrotha_computed_trait": {},
             "bivrotha_connector_source": {},
             "bivrotha_consent_settings": {},
+            "bivrotha_custom_aspect": {},
             "bivrotha_destination": {},
             "bivrotha_event_policy": {},
             "bivrotha_experiment": {},

@@ -794,6 +794,265 @@
                 "type": "object"
             }
         },
+        "bivrotha:index/customAspect:CustomAspect": {
+            "properties": {
+                "cardinality": {
+                    "type": "string",
+                    "description": "one or many."
+                },
+                "category": {
+                    "type": "string",
+                    "description": "The special category, required with sensitivity special."
+                },
+                "description": {
+                    "type": "string",
+                    "description": "What the value is."
+                },
+                "etag": {
+                    "type": "string",
+                    "description": "ETag of the aspect when last read; sent as If-Match on change and destroy."
+                },
+                "explicitConsent": {
+                    "type": "boolean",
+                    "description": "Require explicit consent."
+                },
+                "halfLifeDays": {
+                    "type": "number",
+                    "description": "Days for the value's confidence to halve (1 to 3650). Unset = no decay."
+                },
+                "inferable": {
+                    "type": "boolean",
+                    "description": "false keeps the value out of interest inference. Unset = true."
+                },
+                "key": {
+                    "type": "string",
+                    "description": "Aspect key, x.\u003cname\u003e (a-z, 0-9, _; the name is 64 characters at most)."
+                },
+                "label": {
+                    "type": "string",
+                    "description": "Label shown in the dashboard."
+                },
+                "pii": {
+                    "type": "string",
+                    "description": "none, indirect or direct."
+                },
+                "purposes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Purposes the value may be used for (never a network or licensing purpose). Default by sensitivity."
+                },
+                "relations": {
+                    "type": "string",
+                    "description": "JSON list (use jsonencode) of {type, to, weight}: the relations to standard aspects or other x.\u003cname\u003e aspects of the org. correlates_with, influences and predicts need a weight in [-1, 1]."
+                },
+                "sensitivity": {
+                    "type": "string",
+                    "description": "standard, personal, sensitive or special. A special-category aspect needs a category and always requires explicit consent."
+                },
+                "sources": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Where values come from: declared, observed, inferred, derived, third_party, system, measured. Default observed."
+                },
+                "type": {
+                    "type": "string",
+                    "description": "Value type: string, integer, number, boolean, date, datetime, enum, multi_enum, money, ratio, score, range, array, map, object, id or entity_list."
+                },
+                "unit": {
+                    "type": "string",
+                    "description": "Unit of a numeric value, for display."
+                },
+                "updatedAt": {
+                    "type": "string",
+                    "description": "When the aspect last changed."
+                },
+                "values": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Members of an enum or multi_enum aspect (a-z, 0-9, _)."
+                }
+            },
+            "required": [
+                "etag",
+                "key",
+                "label",
+                "type",
+                "updatedAt"
+            ],
+            "inputProperties": {
+                "cardinality": {
+                    "type": "string",
+                    "description": "one or many."
+                },
+                "category": {
+                    "type": "string",
+                    "description": "The special category, required with sensitivity special."
+                },
+                "description": {
+                    "type": "string",
+                    "description": "What the value is."
+                },
+                "explicitConsent": {
+                    "type": "boolean",
+                    "description": "Require explicit consent."
+                },
+                "halfLifeDays": {
+                    "type": "number",
+                    "description": "Days for the value's confidence to halve (1 to 3650). Unset = no decay."
+                },
+                "inferable": {
+                    "type": "boolean",
+                    "description": "false keeps the value out of interest inference. Unset = true."
+                },
+                "key": {
+                    "type": "string",
+                    "description": "Aspect key, x.\u003cname\u003e (a-z, 0-9, _; the name is 64 characters at most)."
+                },
+                "label": {
+                    "type": "string",
+                    "description": "Label shown in the dashboard."
+                },
+                "pii": {
+                    "type": "string",
+                    "description": "none, indirect or direct."
+                },
+                "purposes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Purposes the value may be used for (never a network or licensing purpose). Default by sensitivity."
+                },
+                "relations": {
+                    "type": "string",
+                    "description": "JSON list (use jsonencode) of {type, to, weight}: the relations to standard aspects or other x.\u003cname\u003e aspects of the org. correlates_with, influences and predicts need a weight in [-1, 1]."
+                },
+                "sensitivity": {
+                    "type": "string",
+                    "description": "standard, personal, sensitive or special. A special-category aspect needs a category and always requires explicit consent."
+                },
+                "sources": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Where values come from: declared, observed, inferred, derived, third_party, system, measured. Default observed."
+                },
+                "type": {
+                    "type": "string",
+                    "description": "Value type: string, integer, number, boolean, date, datetime, enum, multi_enum, money, ratio, score, range, array, map, object, id or entity_list."
+                },
+                "unit": {
+                    "type": "string",
+                    "description": "Unit of a numeric value, for display."
+                },
+                "values": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Members of an enum or multi_enum aspect (a-z, 0-9, _)."
+                }
+            },
+            "requiredInputs": [
+                "key",
+                "label",
+                "type"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering CustomAspect resources.\n",
+                "properties": {
+                    "cardinality": {
+                        "type": "string",
+                        "description": "one or many."
+                    },
+                    "category": {
+                        "type": "string",
+                        "description": "The special category, required with sensitivity special."
+                    },
+                    "description": {
+                        "type": "string",
+                        "description": "What the value is."
+                    },
+                    "etag": {
+                        "type": "string",
+                        "description": "ETag of the aspect when last read; sent as If-Match on change and destroy."
+                    },
+                    "explicitConsent": {
+                        "type": "boolean",
+                        "description": "Require explicit consent."
+                    },
+                    "halfLifeDays": {
+                        "type": "number",
+                        "description": "Days for the value's confidence to halve (1 to 3650). Unset = no decay."
+                    },
+                    "inferable": {
+                        "type": "boolean",
+                        "description": "false keeps the value out of interest inference. Unset = true."
+                    },
+                    "key": {
+                        "type": "string",
+                        "description": "Aspect key, x.\u003cname\u003e (a-z, 0-9, _; the name is 64 characters at most)."
+                    },
+                    "label": {
+                        "type": "string",
+                        "description": "Label shown in the dashboard."
+                    },
+                    "pii": {
+                        "type": "string",
+                        "description": "none, indirect or direct."
+                    },
+                    "purposes": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Purposes the value may be used for (never a network or licensing purpose). Default by sensitivity."
+                    },
+                    "relations": {
+                        "type": "string",
+                        "description": "JSON list (use jsonencode) of {type, to, weight}: the relations to standard aspects or other x.\u003cname\u003e aspects of the org. correlates_with, influences and predicts need a weight in [-1, 1]."
+                    },
+                    "sensitivity": {
+                        "type": "string",
+                        "description": "standard, personal, sensitive or special. A special-category aspect needs a category and always requires explicit consent."
+                    },
+                    "sources": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Where values come from: declared, observed, inferred, derived, third_party, system, measured. Default observed."
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "Value type: string, integer, number, boolean, date, datetime, enum, multi_enum, money, ratio, score, range, array, map, object, id or entity_list."
+                    },
+                    "unit": {
+                        "type": "string",
+                        "description": "Unit of a numeric value, for display."
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "description": "When the aspect last changed."
+                    },
+                    "values": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Members of an enum or multi_enum aspect (a-z, 0-9, _)."
+                    }
+                },
+                "type": "object"
+            }
+        },
         "bivrotha:index/destination:Destination": {
             "properties": {
                 "catalogId": {
