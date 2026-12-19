@@ -1322,11 +1322,16 @@
                         "type": "string"
                     },
                     "description": "Methods in priority order: network_handoff, contact_token, account_id, property_id."
+                },
+                "sharedDeviceWeight": {
+                    "type": "number",
+                    "description": "How much an anonymous event from a device that carried more than one account counts, 0 to 1 (default 0.5; 1 turns the discount off)."
                 }
             },
             "required": [
                 "limits",
-                "priorities"
+                "priorities",
+                "sharedDeviceWeight"
             ],
             "inputProperties": {
                 "limits": {
@@ -1339,6 +1344,10 @@
                         "type": "string"
                     },
                     "description": "Methods in priority order: network_handoff, contact_token, account_id, property_id."
+                },
+                "sharedDeviceWeight": {
+                    "type": "number",
+                    "description": "How much an anonymous event from a device that carried more than one account counts, 0 to 1 (default 0.5; 1 turns the discount off)."
                 }
             },
             "requiredInputs": [
@@ -1357,6 +1366,10 @@
                             "type": "string"
                         },
                         "description": "Methods in priority order: network_handoff, contact_token, account_id, property_id."
+                    },
+                    "sharedDeviceWeight": {
+                        "type": "number",
+                        "description": "How much an anonymous event from a device that carried more than one account counts, 0 to 1 (default 0.5; 1 turns the discount off)."
                     }
                 },
                 "type": "object"
@@ -2089,6 +2102,10 @@
                     "type": "string",
                     "description": "dev, staging or prod."
                 },
+                "guestRetentionDays": {
+                    "type": "integer",
+                    "description": "Days an anonymous (guest) profile of this property is kept after its last event, 1 to 395. Above 30 only while the visitor's consent receipt is live; cannot exceed the organization's event retention. Omit it to follow the organization default (30)."
+                },
                 "nicheNode": {
                     "type": "string",
                     "description": "Taxonomy node id (GET /api/v1/network/taxonomy), e.g. commerce.fashion."
@@ -2132,6 +2149,10 @@
                     "type": "string",
                     "description": "dev, staging or prod."
                 },
+                "guestRetentionDays": {
+                    "type": "integer",
+                    "description": "Days an anonymous (guest) profile of this property is kept after its last event, 1 to 395. Above 30 only while the visitor's consent receipt is live; cannot exceed the organization's event retention. Omit it to follow the organization default (30)."
+                },
                 "nicheNode": {
                     "type": "string",
                     "description": "Taxonomy node id (GET /api/v1/network/taxonomy), e.g. commerce.fashion."
@@ -2169,6 +2190,10 @@
                     "environment": {
                         "type": "string",
                         "description": "dev, staging or prod."
+                    },
+                    "guestRetentionDays": {
+                        "type": "integer",
+                        "description": "Days an anonymous (guest) profile of this property is kept after its last event, 1 to 395. Above 30 only while the visitor's consent receipt is live; cannot exceed the organization's event retention. Omit it to follow the organization default (30)."
                     },
                     "nicheNode": {
                         "type": "string",
