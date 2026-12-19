@@ -2000,6 +2000,10 @@
                     "type": "string",
                     "description": "private (nothing leaves the org), network (consenting visitors' interests cross) or collab (network plus approved clean rooms). See /docs/network."
                 },
+                "timezone": {
+                    "type": "string",
+                    "description": "IANA time zone (for example America/Los_Angeles) that defines the property's day: daily event budgets reset at its local midnight and analytics days start there. Billing months and quotas stay UTC."
+                },
                 "trustedProxies": {
                     "type": "array",
                     "items": {
@@ -2015,6 +2019,7 @@
                 "orgId",
                 "publicKey",
                 "sharingMode",
+                "timezone",
                 "trustedProxies"
             ],
             "inputProperties": {
@@ -2029,6 +2034,10 @@
                 "sharingMode": {
                     "type": "string",
                     "description": "private (nothing leaves the org), network (consenting visitors' interests cross) or collab (network plus approved clean rooms). See /docs/network."
+                },
+                "timezone": {
+                    "type": "string",
+                    "description": "IANA time zone (for example America/Los_Angeles) that defines the property's day: daily event budgets reset at its local midnight and analytics days start there. Billing months and quotas stay UTC."
                 },
                 "trustedProxies": {
                     "type": "array",
@@ -2071,6 +2080,10 @@
                     "sharingMode": {
                         "type": "string",
                         "description": "private (nothing leaves the org), network (consenting visitors' interests cross) or collab (network plus approved clean rooms). See /docs/network."
+                    },
+                    "timezone": {
+                        "type": "string",
+                        "description": "IANA time zone (for example America/Los_Angeles) that defines the property's day: daily event budgets reset at its local midnight and analytics days start there. Billing months and quotas stay UTC."
                     },
                     "trustedProxies": {
                         "type": "array",
@@ -3050,6 +3063,9 @@
                     },
                     "sharingMode": {
                         "type": "string"
+                    },
+                    "timezone": {
+                        "type": "string"
                     }
                 },
                 "required": [
@@ -3060,7 +3076,8 @@
                     "nicheNode",
                     "orgId",
                     "publicKey",
-                    "sharingMode"
+                    "sharingMode",
+                    "timezone"
                 ],
                 "type": "object"
             }
