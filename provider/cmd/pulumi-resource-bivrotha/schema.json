@@ -867,6 +867,10 @@
                 "schemaMode": {
                     "type": "string",
                     "description": "off, warn, quarantine or reject."
+                },
+                "sessionTimeoutSeconds": {
+                    "type": "number",
+                    "description": "Inactivity in seconds that ends a session (60 to 86400, EV-22)."
                 }
             },
             "required": [
@@ -890,6 +894,10 @@
                 "schemaMode": {
                     "type": "string",
                     "description": "off, warn, quarantine or reject."
+                },
+                "sessionTimeoutSeconds": {
+                    "type": "number",
+                    "description": "Inactivity in seconds that ends a session (60 to 86400, EV-22)."
                 }
             },
             "requiredInputs": [
@@ -913,6 +921,10 @@
                     "schemaMode": {
                         "type": "string",
                         "description": "off, warn, quarantine or reject."
+                    },
+                    "sessionTimeoutSeconds": {
+                        "type": "number",
+                        "description": "Inactivity in seconds that ends a session (60 to 86400, EV-22)."
                     }
                 },
                 "type": "object"
