@@ -55,6 +55,14 @@
                     }
                 }
             },
+            "bivrotha_interest_alias": {
+                "current": "bivrotha:index/interestAlias:InterestAlias",
+                "fields": {
+                    "aliases": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "bivrotha_journey": {
                 "current": "bivrotha:index/journey:Journey"
             },
@@ -210,6 +218,7 @@
             "bivrotha_flag": {},
             "bivrotha_handoff": {},
             "bivrotha_identity_rules": {},
+            "bivrotha_interest_alias": {},
             "bivrotha_journey": {},
             "bivrotha_lookalike_config": {},
             "bivrotha_lookalike_seed": {},

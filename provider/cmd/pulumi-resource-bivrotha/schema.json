@@ -1362,6 +1362,73 @@
                 "type": "object"
             }
         },
+        "bivrotha:index/interestAlias:InterestAlias": {
+            "properties": {
+                "aliases": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The spellings that fold onto the canonical value (1 to 200)."
+                },
+                "canonical": {
+                    "type": "string",
+                    "description": "The canonical value every spelling folds onto."
+                },
+                "kind": {
+                    "type": "string",
+                    "description": "brand, category, size or an item attribute name."
+                }
+            },
+            "required": [
+                "aliases",
+                "canonical",
+                "kind"
+            ],
+            "inputProperties": {
+                "aliases": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The spellings that fold onto the canonical value (1 to 200)."
+                },
+                "canonical": {
+                    "type": "string",
+                    "description": "The canonical value every spelling folds onto."
+                },
+                "kind": {
+                    "type": "string",
+                    "description": "brand, category, size or an item attribute name."
+                }
+            },
+            "requiredInputs": [
+                "aliases",
+                "canonical",
+                "kind"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering InterestAlias resources.\n",
+                "properties": {
+                    "aliases": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "The spellings that fold onto the canonical value (1 to 200)."
+                    },
+                    "canonical": {
+                        "type": "string",
+                        "description": "The canonical value every spelling folds onto."
+                    },
+                    "kind": {
+                        "type": "string",
+                        "description": "brand, category, size or an item attribute name."
+                    }
+                },
+                "type": "object"
+            }
+        },
         "bivrotha:index/journey:Journey": {
             "properties": {
                 "definition": {
