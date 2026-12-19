@@ -726,6 +726,14 @@
         },
         "bivrotha:index/consentSettings:ConsentSettings": {
             "properties": {
+                "cmpWithdrawal": {
+                    "type": "string",
+                    "description": "What a full withdrawal relayed by the consent platform does: revoke (default; withdraws consent and what was derived from it) or erase (also tombstones the person and deletes the raw events). A change that denies only some purposes never erases."
+                },
+                "onRevoke": {
+                    "type": "string",
+                    "description": "What a revoke that does not erase does to the raw events already stored: keep (default; until retention), strip_purpose (remove the revoked purposes from each event) or delete_if_no_purpose_left (also delete, permanently, events left with no purpose)."
+                },
                 "propertyId": {
                     "type": "string",
                     "description": "Property id."
@@ -736,10 +744,20 @@
                 }
             },
             "required": [
+                "cmpWithdrawal",
+                "onRevoke",
                 "propertyId",
                 "regions"
             ],
             "inputProperties": {
+                "cmpWithdrawal": {
+                    "type": "string",
+                    "description": "What a full withdrawal relayed by the consent platform does: revoke (default; withdraws consent and what was derived from it) or erase (also tombstones the person and deletes the raw events). A change that denies only some purposes never erases."
+                },
+                "onRevoke": {
+                    "type": "string",
+                    "description": "What a revoke that does not erase does to the raw events already stored: keep (default; until retention), strip_purpose (remove the revoked purposes from each event) or delete_if_no_purpose_left (also delete, permanently, events left with no purpose)."
+                },
                 "propertyId": {
                     "type": "string",
                     "description": "Property id."
@@ -756,6 +774,14 @@
             "stateInputs": {
                 "description": "Input properties used for looking up and filtering ConsentSettings resources.\n",
                 "properties": {
+                    "cmpWithdrawal": {
+                        "type": "string",
+                        "description": "What a full withdrawal relayed by the consent platform does: revoke (default; withdraws consent and what was derived from it) or erase (also tombstones the person and deletes the raw events). A change that denies only some purposes never erases."
+                    },
+                    "onRevoke": {
+                        "type": "string",
+                        "description": "What a revoke that does not erase does to the raw events already stored: keep (default; until retention), strip_purpose (remove the revoked purposes from each event) or delete_if_no_purpose_left (also delete, permanently, events left with no purpose)."
+                    },
                     "propertyId": {
                         "type": "string",
                         "description": "Property id."
