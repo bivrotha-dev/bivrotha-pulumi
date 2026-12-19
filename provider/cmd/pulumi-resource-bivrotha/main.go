@@ -5,7 +5,7 @@ import (
 	"context"
 	_ "embed"
 
-	pf "github.com/pulumi/pulumi-terraform-bridge/pf/tfbridge"
+	pf "github.com/pulumi/pulumi-terraform-bridge/v3/pkg/pf/tfbridge"
 
 	bivrotha "github.com/bivrotha-dev/bivrotha-pulumi/provider"
 )

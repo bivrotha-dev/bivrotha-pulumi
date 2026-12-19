@@ -1,1 +1,3198 @@
-{}
+{
+    "name": "bivrotha",
+    "displayName": "Bivrotha",
+    "description": "Manage Bivrotha properties, flags, audiences, destinations, consent and more as code.",
+    "keywords": [
+        "bivrotha",
+        "cdp",
+        "consent",
+        "category/utility"
+    ],
+    "homepage": "https://bivrotha.com",
+    "license": "Apache-2.0",
+    "attribution": "This Pulumi package is based on the [`bivrotha` Terraform Provider](https://github.com/bivrotha-dev/terraform-provider-bivrotha).",
+    "repository": "https://github.com/bivrotha-dev/bivrotha-pulumi",
+    "pluginDownloadURL": "github://api.github.com/bivrotha-dev/bivrotha-pulumi",
+    "publisher": "Bivrotha",
+    "meta": {
+        "moduleFormat": "(.*)(?:/[^/]*)"
+    },
+    "language": {
+        "csharp": {
+            "compatibility": "tfbridge20",
+            "rootNamespace": "Bivrotha.Pulumi",
+            "respectSchemaVersion": true
+        },
+        "go": {
+            "importBasePath": "github.com/bivrotha-dev/bivrotha-pulumi/sdk/go/bivrotha",
+            "generateResourceContainerTypes": true,
+            "generateExtraInputTypes": true,
+            "respectSchemaVersion": true
+        },
+        "nodejs": {
+            "packageName": "@bivrotha/pulumi",
+            "packageDescription": "Manage Bivrotha properties, flags, audiences, destinations, consent and more as code.",
+            "readme": "\u003e This provider is a derived work of the [Terraform Provider](https://github.com/bivrotha-dev/terraform-provider-bivrotha)\n\u003e distributed under [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/). If you encounter a bug or missing feature,\n\u003e first check the [`pulumi-bivrotha` repo](https://github.com/bivrotha-dev/bivrotha-pulumi/issues); however, if that doesn't turn up anything,\n\u003e please consult the source [`terraform-provider-bivrotha` repo](https://github.com/bivrotha-dev/terraform-provider-bivrotha/issues).",
+            "compatibility": "tfbridge20",
+            "disableUnionOutputTypes": true,
+            "respectSchemaVersion": true
+        },
+        "python": {
+            "packageName": "pulumi_bivrotha",
+            "readme": "\u003e This provider is a derived work of the [Terraform Provider](https://github.com/bivrotha-dev/terraform-provider-bivrotha)\n\u003e distributed under [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/). If you encounter a bug or missing feature,\n\u003e first check the [`pulumi-bivrotha` repo](https://github.com/bivrotha-dev/bivrotha-pulumi/issues); however, if that doesn't turn up anything,\n\u003e please consult the source [`terraform-provider-bivrotha` repo](https://github.com/bivrotha-dev/terraform-provider-bivrotha/issues).",
+            "compatibility": "tfbridge20",
+            "respectSchemaVersion": true,
+            "pyproject": {}
+        }
+    },
+    "config": {
+        "variables": {
+            "approvalId": {
+                "type": "string",
+                "description": "Id of an approved config approval (`bivrotha approval request`), sent as x-config-approval so writes to sensitive kinds pass an approval policy. Env: BIVROTHA_CONFIG_APPROVAL.",
+                "defaultInfo": {
+                    "environment": [
+                        "BIVROTHA_CONFIG_APPROVAL"
+                    ]
+                }
+            },
+            "baseUrl": {
+                "type": "string",
+                "description": "Bivrotha app URL, e.g. https://app.bivrotha.com. Env: BIVROTHA_API_URL (NET_API_URL is a deprecated alias).",
+                "defaultInfo": {
+                    "environment": [
+                        "BIVROTHA_API_URL",
+                        "NET_API_URL"
+                    ]
+                }
+            },
+            "configApproval": {
+                "type": "string",
+                "description": "Alias of approval_id, used when\u003cspan pulumi-lang-nodejs=\" approvalId \" pulumi-lang-dotnet=\" ApprovalId \" pulumi-lang-go=\" approvalId \" pulumi-lang-python=\" approval_id \" pulumi-lang-yaml=\" approvalId \" pulumi-lang-java=\" approvalId \" pulumi-lang-hcl=\" approval_id \"\u003e approvalId \u003c/span\u003eis unset."
+            },
+            "confirmEnvironment": {
+                "type": "string",
+                "description": "Set to \"prod\" to allow flag writes to prod properties (sent as x-confirm-environment). Env: BIVROTHA_CONFIRM_ENV.",
+                "defaultInfo": {
+                    "environment": [
+                        "BIVROTHA_CONFIRM_ENV"
+                    ]
+                }
+            },
+            "org": {
+                "type": "string",
+                "description": "Organization id (UUID) all resources are scoped to. Env: BIVROTHA_ORG (NET_ORG is a deprecated alias).",
+                "defaultInfo": {
+                    "environment": [
+                        "BIVROTHA_ORG",
+                        "NET_ORG"
+                    ]
+                }
+            },
+            "token": {
+                "type": "string",
+                "description": "API session token sent as `Authorization: Bearer`. Env: BIVROTHA_TOKEN (BIVROTHA_API_TOKEN, NET_API_TOKEN: deprecated aliases).",
+                "defaultInfo": {
+                    "environment": [
+                        "BIVROTHA_TOKEN",
+                        "BIVROTHA_API_TOKEN",
+                        "NET_API_TOKEN"
+                    ]
+                },
+                "secret": true
+            }
+        }
+    },
+    "provider": {
+        "description": "The provider type for the bivrotha package. By default, resources use package-wide configuration\nsettings, however an explicit `Provider` instance may be created and passed during resource\nconstruction to achieve fine-grained programmatic control over provider settings. See the\n[documentation](https://www.pulumi.com/docs/reference/programming-model/#providers) for more information.\n",
+        "properties": {
+            "approvalId": {
+                "type": "string",
+                "description": "Id of an approved config approval (`bivrotha approval request`), sent as x-config-approval so writes to sensitive kinds pass an approval policy. Env: BIVROTHA_CONFIG_APPROVAL."
+            },
+            "baseUrl": {
+                "type": "string",
+                "description": "Bivrotha app URL, e.g. https://app.bivrotha.com. Env: BIVROTHA_API_URL (NET_API_URL is a deprecated alias)."
+            },
+            "configApproval": {
+                "type": "string",
+                "description": "Alias of approval_id, used when\u003cspan pulumi-lang-nodejs=\" approvalId \" pulumi-lang-dotnet=\" ApprovalId \" pulumi-lang-go=\" approvalId \" pulumi-lang-python=\" approval_id \" pulumi-lang-yaml=\" approvalId \" pulumi-lang-java=\" approvalId \" pulumi-lang-hcl=\" approval_id \"\u003e approvalId \u003c/span\u003eis unset."
+            },
+            "confirmEnvironment": {
+                "type": "string",
+                "description": "Set to \"prod\" to allow flag writes to prod properties (sent as x-confirm-environment). Env: BIVROTHA_CONFIRM_ENV."
+            },
+            "org": {
+                "type": "string",
+                "description": "Organization id (UUID) all resources are scoped to. Env: BIVROTHA_ORG (NET_ORG is a deprecated alias)."
+            },
+            "token": {
+                "type": "string",
+                "description": "API session token sent as `Authorization: Bearer`. Env: BIVROTHA_TOKEN (BIVROTHA_API_TOKEN, NET_API_TOKEN: deprecated aliases).",
+                "secret": true
+            }
+        },
+        "inputProperties": {
+            "approvalId": {
+                "type": "string",
+                "description": "Id of an approved config approval (`bivrotha approval request`), sent as x-config-approval so writes to sensitive kinds pass an approval policy. Env: BIVROTHA_CONFIG_APPROVAL.",
+                "defaultInfo": {
+                    "environment": [
+                        "BIVROTHA_CONFIG_APPROVAL"
+                    ]
+                }
+            },
+            "baseUrl": {
+                "type": "string",
+                "description": "Bivrotha app URL, e.g. https://app.bivrotha.com. Env: BIVROTHA_API_URL (NET_API_URL is a deprecated alias).",
+                "defaultInfo": {
+                    "environment": [
+                        "BIVROTHA_API_URL",
+                        "NET_API_URL"
+                    ]
+                }
+            },
+            "configApproval": {
+                "type": "string",
+                "description": "Alias of approval_id, used when\u003cspan pulumi-lang-nodejs=\" approvalId \" pulumi-lang-dotnet=\" ApprovalId \" pulumi-lang-go=\" approvalId \" pulumi-lang-python=\" approval_id \" pulumi-lang-yaml=\" approvalId \" pulumi-lang-java=\" approvalId \" pulumi-lang-hcl=\" approval_id \"\u003e approvalId \u003c/span\u003eis unset."
+            },
+            "confirmEnvironment": {
+                "type": "string",
+                "description": "Set to \"prod\" to allow flag writes to prod properties (sent as x-confirm-environment). Env: BIVROTHA_CONFIRM_ENV.",
+                "defaultInfo": {
+                    "environment": [
+                        "BIVROTHA_CONFIRM_ENV"
+                    ]
+                }
+            },
+            "org": {
+                "type": "string",
+                "description": "Organization id (UUID) all resources are scoped to. Env: BIVROTHA_ORG (NET_ORG is a deprecated alias).",
+                "defaultInfo": {
+                    "environment": [
+                        "BIVROTHA_ORG",
+                        "NET_ORG"
+                    ]
+                }
+            },
+            "token": {
+                "type": "string",
+                "description": "API session token sent as `Authorization: Bearer`. Env: BIVROTHA_TOKEN (BIVROTHA_API_TOKEN, NET_API_TOKEN: deprecated aliases).",
+                "defaultInfo": {
+                    "environment": [
+                        "BIVROTHA_TOKEN",
+                        "BIVROTHA_API_TOKEN",
+                        "NET_API_TOKEN"
+                    ]
+                },
+                "secret": true
+            }
+        },
+        "methods": {
+            "terraformConfig": "pulumi:providers:bivrotha/terraformConfig"
+        }
+    },
+    "resources": {
+        "bivrotha:index/aspectOverride:AspectOverride": {
+            "properties": {
+                "disabled": {
+                    "type": "boolean",
+                    "description": "Turn the aspect off for this org."
+                },
+                "etag": {
+                    "type": "string",
+                    "description": "ETag of the aspect when last read; sent as If-Match on change and destroy."
+                },
+                "explicitConsent": {
+                    "type": "boolean",
+                    "description": "Require explicit consent (special categories always do)."
+                },
+                "key": {
+                    "type": "string",
+                    "description": "Aspect key (domain.name), e.g. demographics.age_band."
+                },
+                "label": {
+                    "type": "string",
+                    "description": "Label shown instead of the standard one."
+                },
+                "purposes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Purposes instead of the standard ones."
+                },
+                "updatedAt": {
+                    "type": "string",
+                    "description": "When the override last changed."
+                }
+            },
+            "required": [
+                "disabled",
+                "etag",
+                "key",
+                "updatedAt"
+            ],
+            "inputProperties": {
+                "disabled": {
+                    "type": "boolean",
+                    "description": "Turn the aspect off for this org."
+                },
+                "explicitConsent": {
+                    "type": "boolean",
+                    "description": "Require explicit consent (special categories always do)."
+                },
+                "key": {
+                    "type": "string",
+                    "description": "Aspect key (domain.name), e.g. demographics.age_band."
+                },
+                "label": {
+                    "type": "string",
+                    "description": "Label shown instead of the standard one."
+                },
+                "purposes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Purposes instead of the standard ones."
+                }
+            },
+            "requiredInputs": [
+                "key"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering AspectOverride resources.\n",
+                "properties": {
+                    "disabled": {
+                        "type": "boolean",
+                        "description": "Turn the aspect off for this org."
+                    },
+                    "etag": {
+                        "type": "string",
+                        "description": "ETag of the aspect when last read; sent as If-Match on change and destroy."
+                    },
+                    "explicitConsent": {
+                        "type": "boolean",
+                        "description": "Require explicit consent (special categories always do)."
+                    },
+                    "key": {
+                        "type": "string",
+                        "description": "Aspect key (domain.name), e.g. demographics.age_band."
+                    },
+                    "label": {
+                        "type": "string",
+                        "description": "Label shown instead of the standard one."
+                    },
+                    "purposes": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Purposes instead of the standard ones."
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "description": "When the override last changed."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/audience:Audience": {
+            "properties": {
+                "definition": {
+                    "type": "string",
+                    "description": "Audience definition v2 as JSON (use jsonencode); JSON Schema at GET /api/v1/audiences/schema."
+                },
+                "kMin": {
+                    "type": "integer",
+                    "description": "Minimum audience size (k-anonymity)."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Unique name."
+                },
+                "purpose": {
+                    "type": "string",
+                    "description": "Processing purpose."
+                },
+                "usage": {
+                    "type": "string",
+                    "description": "first_party, export, advertising or network; only\u003cspan pulumi-lang-nodejs=\" firstParty \" pulumi-lang-dotnet=\" FirstParty \" pulumi-lang-go=\" firstParty \" pulumi-lang-python=\" first_party \" pulumi-lang-yaml=\" firstParty \" pulumi-lang-java=\" firstParty \" pulumi-lang-hcl=\" first_party \"\u003e firstParty \u003c/span\u003eallows\u003cspan pulumi-lang-nodejs=\" kMin \" pulumi-lang-dotnet=\" KMin \" pulumi-lang-go=\" kMin \" pulumi-lang-python=\" k_min \" pulumi-lang-yaml=\" kMin \" pulumi-lang-java=\" kMin \" pulumi-lang-hcl=\" k_min \"\u003e kMin \u003c/span\u003ebelow 50."
+                }
+            },
+            "required": [
+                "definition",
+                "kMin",
+                "name",
+                "purpose",
+                "usage"
+            ],
+            "inputProperties": {
+                "definition": {
+                    "type": "string",
+                    "description": "Audience definition v2 as JSON (use jsonencode); JSON Schema at GET /api/v1/audiences/schema."
+                },
+                "kMin": {
+                    "type": "integer",
+                    "description": "Minimum audience size (k-anonymity)."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Unique name."
+                },
+                "purpose": {
+                    "type": "string",
+                    "description": "Processing purpose."
+                },
+                "usage": {
+                    "type": "string",
+                    "description": "first_party, export, advertising or network; only\u003cspan pulumi-lang-nodejs=\" firstParty \" pulumi-lang-dotnet=\" FirstParty \" pulumi-lang-go=\" firstParty \" pulumi-lang-python=\" first_party \" pulumi-lang-yaml=\" firstParty \" pulumi-lang-java=\" firstParty \" pulumi-lang-hcl=\" first_party \"\u003e firstParty \u003c/span\u003eallows\u003cspan pulumi-lang-nodejs=\" kMin \" pulumi-lang-dotnet=\" KMin \" pulumi-lang-go=\" kMin \" pulumi-lang-python=\" k_min \" pulumi-lang-yaml=\" kMin \" pulumi-lang-java=\" kMin \" pulumi-lang-hcl=\" k_min \"\u003e kMin \u003c/span\u003ebelow 50."
+                }
+            },
+            "requiredInputs": [
+                "definition"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Audience resources.\n",
+                "properties": {
+                    "definition": {
+                        "type": "string",
+                        "description": "Audience definition v2 as JSON (use jsonencode); JSON Schema at GET /api/v1/audiences/schema."
+                    },
+                    "kMin": {
+                        "type": "integer",
+                        "description": "Minimum audience size (k-anonymity)."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Unique name."
+                    },
+                    "purpose": {
+                        "type": "string",
+                        "description": "Processing purpose."
+                    },
+                    "usage": {
+                        "type": "string",
+                        "description": "first_party, export, advertising or network; only\u003cspan pulumi-lang-nodejs=\" firstParty \" pulumi-lang-dotnet=\" FirstParty \" pulumi-lang-go=\" firstParty \" pulumi-lang-python=\" first_party \" pulumi-lang-yaml=\" firstParty \" pulumi-lang-java=\" firstParty \" pulumi-lang-hcl=\" first_party \"\u003e firstParty \u003c/span\u003eallows\u003cspan pulumi-lang-nodejs=\" kMin \" pulumi-lang-dotnet=\" KMin \" pulumi-lang-go=\" kMin \" pulumi-lang-python=\" k_min \" pulumi-lang-yaml=\" kMin \" pulumi-lang-java=\" kMin \" pulumi-lang-hcl=\" k_min \"\u003e kMin \u003c/span\u003ebelow 50."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/catalog:Catalog": {
+            "properties": {
+                "description": {
+                    "type": "string",
+                    "description": "What the catalog holds."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Catalog name (^[a-z0-9][a-z0-9_-]{0,63}$)."
+                }
+            },
+            "required": [
+                "description",
+                "name"
+            ],
+            "inputProperties": {
+                "description": {
+                    "type": "string",
+                    "description": "What the catalog holds."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Catalog name (^[a-z0-9][a-z0-9_-]{0,63}$)."
+                }
+            },
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Catalog resources.\n",
+                "properties": {
+                    "description": {
+                        "type": "string",
+                        "description": "What the catalog holds."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Catalog name (^[a-z0-9][a-z0-9_-]{0,63}$)."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/catalogFeed:CatalogFeed": {
+            "properties": {
+                "catalog": {
+                    "type": "string",
+                    "description": "Catalog name."
+                },
+                "everyMinutes": {
+                    "type": "number",
+                    "description": "Pull interval, 5-10080."
+                },
+                "format": {
+                    "type": "string",
+                    "description": "json, csv or product_xml."
+                },
+                "mode": {
+                    "type": "string",
+                    "description": "replace or upsert."
+                },
+                "url": {
+                    "type": "string",
+                    "description": "https URL of the feed."
+                }
+            },
+            "required": [
+                "catalog",
+                "everyMinutes",
+                "format",
+                "mode",
+                "url"
+            ],
+            "inputProperties": {
+                "catalog": {
+                    "type": "string",
+                    "description": "Catalog name."
+                },
+                "everyMinutes": {
+                    "type": "number",
+                    "description": "Pull interval, 5-10080."
+                },
+                "format": {
+                    "type": "string",
+                    "description": "json, csv or product_xml."
+                },
+                "mode": {
+                    "type": "string",
+                    "description": "replace or upsert."
+                },
+                "url": {
+                    "type": "string",
+                    "description": "https URL of the feed."
+                }
+            },
+            "requiredInputs": [
+                "catalog",
+                "format",
+                "url"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering CatalogFeed resources.\n",
+                "properties": {
+                    "catalog": {
+                        "type": "string",
+                        "description": "Catalog name."
+                    },
+                    "everyMinutes": {
+                        "type": "number",
+                        "description": "Pull interval, 5-10080."
+                    },
+                    "format": {
+                        "type": "string",
+                        "description": "json, csv or product_xml."
+                    },
+                    "mode": {
+                        "type": "string",
+                        "description": "replace or upsert."
+                    },
+                    "url": {
+                        "type": "string",
+                        "description": "https URL of the feed."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/computedTrait:ComputedTrait": {
+            "properties": {
+                "agg": {
+                    "type": "string",
+                    "description": "Aggregate (count, sum, avg, min, max, last, last_at, ...)."
+                },
+                "event": {
+                    "type": "string",
+                    "description": "Event name."
+                },
+                "field": {
+                    "type": "string",
+                    "description": "Event field aggregated (needed except for count and last_at)."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Trait name (^[a-z][a-z0-9_]{0,63}$)."
+                },
+                "where": {
+                    "type": "string",
+                    "description": "JSON list of {path, op, value}."
+                },
+                "windowDays": {
+                    "type": "number",
+                    "description": "Window, 1-366 days."
+                }
+            },
+            "required": [
+                "agg",
+                "event",
+                "name",
+                "where",
+                "windowDays"
+            ],
+            "inputProperties": {
+                "agg": {
+                    "type": "string",
+                    "description": "Aggregate (count, sum, avg, min, max, last, last_at, ...)."
+                },
+                "event": {
+                    "type": "string",
+                    "description": "Event name."
+                },
+                "field": {
+                    "type": "string",
+                    "description": "Event field aggregated (needed except for count and last_at)."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Trait name (^[a-z][a-z0-9_]{0,63}$)."
+                },
+                "where": {
+                    "type": "string",
+                    "description": "JSON list of {path, op, value}."
+                },
+                "windowDays": {
+                    "type": "number",
+                    "description": "Window, 1-366 days."
+                }
+            },
+            "requiredInputs": [
+                "agg",
+                "event",
+                "windowDays"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering ComputedTrait resources.\n",
+                "properties": {
+                    "agg": {
+                        "type": "string",
+                        "description": "Aggregate (count, sum, avg, min, max, last, last_at, ...)."
+                    },
+                    "event": {
+                        "type": "string",
+                        "description": "Event name."
+                    },
+                    "field": {
+                        "type": "string",
+                        "description": "Event field aggregated (needed except for count and last_at)."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Trait name (^[a-z][a-z0-9_]{0,63}$)."
+                    },
+                    "where": {
+                        "type": "string",
+                        "description": "JSON list of {path, op, value}."
+                    },
+                    "windowDays": {
+                        "type": "number",
+                        "description": "Window, 1-366 days."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/connectorSource:ConnectorSource": {
+            "properties": {
+                "apiToken": {
+                    "type": "string",
+                    "description": "API token for backfills.",
+                    "secret": true
+                },
+                "connector": {
+                    "type": "string",
+                    "description": "Connector id from the published connector catalog (GET /api/v1/connectors/catalog), e.g. generic."
+                },
+                "mapping": {
+                    "type": "string",
+                    "description": "Field mapping as a JSON object."
+                },
+                "propertyId": {
+                    "type": "string",
+                    "description": "Property the events land in."
+                },
+                "purposes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "PURPOSE_* the events carry."
+                },
+                "secret": {
+                    "type": "string",
+                    "description": "Webhook signing secret.",
+                    "secret": true
+                },
+                "sourceKey": {
+                    "type": "string",
+                    "description": "Account or shop identifier."
+                }
+            },
+            "required": [
+                "connector",
+                "propertyId",
+                "secret",
+                "sourceKey"
+            ],
+            "inputProperties": {
+                "apiToken": {
+                    "type": "string",
+                    "description": "API token for backfills.",
+                    "secret": true
+                },
+                "connector": {
+                    "type": "string",
+                    "description": "Connector id from the published connector catalog (GET /api/v1/connectors/catalog), e.g. generic."
+                },
+                "mapping": {
+                    "type": "string",
+                    "description": "Field mapping as a JSON object."
+                },
+                "propertyId": {
+                    "type": "string",
+                    "description": "Property the events land in."
+                },
+                "purposes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "PURPOSE_* the events carry."
+                },
+                "secret": {
+                    "type": "string",
+                    "description": "Webhook signing secret.",
+                    "secret": true
+                },
+                "sourceKey": {
+                    "type": "string",
+                    "description": "Account or shop identifier."
+                }
+            },
+            "requiredInputs": [
+                "connector",
+                "propertyId",
+                "secret",
+                "sourceKey"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering ConnectorSource resources.\n",
+                "properties": {
+                    "apiToken": {
+                        "type": "string",
+                        "description": "API token for backfills.",
+                        "secret": true
+                    },
+                    "connector": {
+                        "type": "string",
+                        "description": "Connector id from the published connector catalog (GET /api/v1/connectors/catalog), e.g. generic."
+                    },
+                    "mapping": {
+                        "type": "string",
+                        "description": "Field mapping as a JSON object."
+                    },
+                    "propertyId": {
+                        "type": "string",
+                        "description": "Property the events land in."
+                    },
+                    "purposes": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "PURPOSE_* the events carry."
+                    },
+                    "secret": {
+                        "type": "string",
+                        "description": "Webhook signing secret.",
+                        "secret": true
+                    },
+                    "sourceKey": {
+                        "type": "string",
+                        "description": "Account or shop identifier."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/consentSettings:ConsentSettings": {
+            "properties": {
+                "propertyId": {
+                    "type": "string",
+                    "description": "Property id."
+                },
+                "regions": {
+                    "type": "string",
+                    "description": "JSON list of {region, mode (opt_in|opt_out), defaultPurposes, honorGpc, honorDnt, verifyConsentRef}; give every field so it reads back equal."
+                }
+            },
+            "required": [
+                "propertyId",
+                "regions"
+            ],
+            "inputProperties": {
+                "propertyId": {
+                    "type": "string",
+                    "description": "Property id."
+                },
+                "regions": {
+                    "type": "string",
+                    "description": "JSON list of {region, mode (opt_in|opt_out), defaultPurposes, honorGpc, honorDnt, verifyConsentRef}; give every field so it reads back equal."
+                }
+            },
+            "requiredInputs": [
+                "propertyId",
+                "regions"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering ConsentSettings resources.\n",
+                "properties": {
+                    "propertyId": {
+                        "type": "string",
+                        "description": "Property id."
+                    },
+                    "regions": {
+                        "type": "string",
+                        "description": "JSON list of {region, mode (opt_in|opt_out), defaultPurposes, honorGpc, honorDnt, verifyConsentRef}; give every field so it reads back equal."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/destination:Destination": {
+            "properties": {
+                "catalogId": {
+                    "type": "string",
+                    "description": "Catalog entry id, e.g. \u003cspan pulumi-lang-nodejs=\"`webhook`\" pulumi-lang-dotnet=\"`Webhook`\" pulumi-lang-go=\"`webhook`\" pulumi-lang-python=\"`webhook`\" pulumi-lang-yaml=\"`webhook`\" pulumi-lang-java=\"`webhook`\" pulumi-lang-hcl=\"`webhook`\"\u003e`webhook`\u003c/span\u003e."
+                },
+                "config": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Connector settings. The API only exposes per-key SHA-256 digests, so drift is detected by digest.",
+                    "secret": true
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether delivery is on."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Display name."
+                }
+            },
+            "required": [
+                "catalogId",
+                "config",
+                "enabled",
+                "name"
+            ],
+            "inputProperties": {
+                "catalogId": {
+                    "type": "string",
+                    "description": "Catalog entry id, e.g. \u003cspan pulumi-lang-nodejs=\"`webhook`\" pulumi-lang-dotnet=\"`Webhook`\" pulumi-lang-go=\"`webhook`\" pulumi-lang-python=\"`webhook`\" pulumi-lang-yaml=\"`webhook`\" pulumi-lang-java=\"`webhook`\" pulumi-lang-hcl=\"`webhook`\"\u003e`webhook`\u003c/span\u003e."
+                },
+                "config": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Connector settings. The API only exposes per-key SHA-256 digests, so drift is detected by digest.",
+                    "secret": true
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether delivery is on."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Display name."
+                }
+            },
+            "requiredInputs": [
+                "catalogId",
+                "config"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Destination resources.\n",
+                "properties": {
+                    "catalogId": {
+                        "type": "string",
+                        "description": "Catalog entry id, e.g. \u003cspan pulumi-lang-nodejs=\"`webhook`\" pulumi-lang-dotnet=\"`Webhook`\" pulumi-lang-go=\"`webhook`\" pulumi-lang-python=\"`webhook`\" pulumi-lang-yaml=\"`webhook`\" pulumi-lang-java=\"`webhook`\" pulumi-lang-hcl=\"`webhook`\"\u003e`webhook`\u003c/span\u003e."
+                    },
+                    "config": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "description": "Connector settings. The API only exposes per-key SHA-256 digests, so drift is detected by digest.",
+                        "secret": true
+                    },
+                    "enabled": {
+                        "type": "boolean",
+                        "description": "Whether delivery is on."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Display name."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/eventPolicy:EventPolicy": {
+            "properties": {
+                "piiMode": {
+                    "type": "string",
+                    "description": "off, flag, redact or block."
+                },
+                "propertyId": {
+                    "type": "string",
+                    "description": "Property id."
+                },
+                "rules": {
+                    "type": "string",
+                    "description": "Event name (or *) \u003e {sampleRate 0..1, dailyBudget}; use jsonencode."
+                },
+                "schemaMode": {
+                    "type": "string",
+                    "description": "off, warn, quarantine or reject."
+                }
+            },
+            "required": [
+                "piiMode",
+                "propertyId",
+                "schemaMode"
+            ],
+            "inputProperties": {
+                "piiMode": {
+                    "type": "string",
+                    "description": "off, flag, redact or block."
+                },
+                "propertyId": {
+                    "type": "string",
+                    "description": "Property id."
+                },
+                "rules": {
+                    "type": "string",
+                    "description": "Event name (or *) \u003e {sampleRate 0..1, dailyBudget}; use jsonencode."
+                },
+                "schemaMode": {
+                    "type": "string",
+                    "description": "off, warn, quarantine or reject."
+                }
+            },
+            "requiredInputs": [
+                "propertyId"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering EventPolicy resources.\n",
+                "properties": {
+                    "piiMode": {
+                        "type": "string",
+                        "description": "off, flag, redact or block."
+                    },
+                    "propertyId": {
+                        "type": "string",
+                        "description": "Property id."
+                    },
+                    "rules": {
+                        "type": "string",
+                        "description": "Event name (or *) \u003e {sampleRate 0..1, dailyBudget}; use jsonencode."
+                    },
+                    "schemaMode": {
+                        "type": "string",
+                        "description": "off, warn, quarantine or reject."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/experiment:Experiment": {
+            "properties": {
+                "alpha": {
+                    "type": "number",
+                    "description": "Significance level."
+                },
+                "autoRollback": {
+                    "type": "boolean",
+                    "description": "Roll back when a guardrail drops."
+                },
+                "baselineRate": {
+                    "type": "number",
+                    "description": "Expected control conversion rate, 0-1."
+                },
+                "controlVariant": {
+                    "type": "string",
+                    "description": "Control variant (default: the flag's default_variant)."
+                },
+                "flagKey": {
+                    "type": "string",
+                    "description": "Key of the flag whose variants are compared."
+                },
+                "guardrails": {
+                    "type": "string",
+                    "description": "JSON list of {event, max_drop_pct} (use jsonencode)."
+                },
+                "hypothesis": {
+                    "type": "string",
+                    "description": "What you expect and why."
+                },
+                "minDetectableEffect": {
+                    "type": "number",
+                    "description": "Relative lift to detect (0.1 = +10%)."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Experiment name."
+                },
+                "power": {
+                    "type": "number",
+                    "description": "Statistical power."
+                },
+                "primaryMetric": {
+                    "type": "string",
+                    "description": "Event name; conversion = did it after first exposure."
+                },
+                "propertyId": {
+                    "type": "string",
+                    "description": "Property id."
+                }
+            },
+            "required": [
+                "alpha",
+                "autoRollback",
+                "baselineRate",
+                "flagKey",
+                "guardrails",
+                "hypothesis",
+                "minDetectableEffect",
+                "name",
+                "power",
+                "primaryMetric",
+                "propertyId"
+            ],
+            "inputProperties": {
+                "alpha": {
+                    "type": "number",
+                    "description": "Significance level."
+                },
+                "autoRollback": {
+                    "type": "boolean",
+                    "description": "Roll back when a guardrail drops."
+                },
+                "baselineRate": {
+                    "type": "number",
+                    "description": "Expected control conversion rate, 0-1."
+                },
+                "controlVariant": {
+                    "type": "string",
+                    "description": "Control variant (default: the flag's default_variant)."
+                },
+                "flagKey": {
+                    "type": "string",
+                    "description": "Key of the flag whose variants are compared."
+                },
+                "guardrails": {
+                    "type": "string",
+                    "description": "JSON list of {event, max_drop_pct} (use jsonencode)."
+                },
+                "hypothesis": {
+                    "type": "string",
+                    "description": "What you expect and why."
+                },
+                "minDetectableEffect": {
+                    "type": "number",
+                    "description": "Relative lift to detect (0.1 = +10%)."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Experiment name."
+                },
+                "power": {
+                    "type": "number",
+                    "description": "Statistical power."
+                },
+                "primaryMetric": {
+                    "type": "string",
+                    "description": "Event name; conversion = did it after first exposure."
+                },
+                "propertyId": {
+                    "type": "string",
+                    "description": "Property id."
+                }
+            },
+            "requiredInputs": [
+                "flagKey",
+                "primaryMetric",
+                "propertyId"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Experiment resources.\n",
+                "properties": {
+                    "alpha": {
+                        "type": "number",
+                        "description": "Significance level."
+                    },
+                    "autoRollback": {
+                        "type": "boolean",
+                        "description": "Roll back when a guardrail drops."
+                    },
+                    "baselineRate": {
+                        "type": "number",
+                        "description": "Expected control conversion rate, 0-1."
+                    },
+                    "controlVariant": {
+                        "type": "string",
+                        "description": "Control variant (default: the flag's default_variant)."
+                    },
+                    "flagKey": {
+                        "type": "string",
+                        "description": "Key of the flag whose variants are compared."
+                    },
+                    "guardrails": {
+                        "type": "string",
+                        "description": "JSON list of {event, max_drop_pct} (use jsonencode)."
+                    },
+                    "hypothesis": {
+                        "type": "string",
+                        "description": "What you expect and why."
+                    },
+                    "minDetectableEffect": {
+                        "type": "number",
+                        "description": "Relative lift to detect (0.1 = +10%)."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Experiment name."
+                    },
+                    "power": {
+                        "type": "number",
+                        "description": "Statistical power."
+                    },
+                    "primaryMetric": {
+                        "type": "string",
+                        "description": "Event name; conversion = did it after first exposure."
+                    },
+                    "propertyId": {
+                        "type": "string",
+                        "description": "Property id."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/flag:Flag": {
+            "properties": {
+                "audience": {
+                    "type": "string",
+                    "description": "Audience id the flag targets (null = everyone)."
+                },
+                "defaultVariant": {
+                    "type": "string",
+                    "description": "Variant served outside the rollout."
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "On or off."
+                },
+                "guardrailBaselineDays": {
+                    "type": "number",
+                    "description": "Days before the rollout used as the guardrail baseline (1 to 28)."
+                },
+                "guardrails": {
+                    "type": "string",
+                    "description": "JSON list of {event, max_drop_pct}: rollout guardrails compared before/after the rollout; a breach kills the flag."
+                },
+                "key": {
+                    "type": "string",
+                    "description": "Flag key (^[a-z][a-z0-9_.-]{0,63}$)."
+                },
+                "propertyId": {
+                    "type": "string",
+                    "description": "Property id."
+                },
+                "rolloutPct": {
+                    "type": "number",
+                    "description": "Percent of the audience in the rollout."
+                },
+                "variants": {
+                    "type": "string",
+                    "description": "JSON list of {key, weight} (use jsonencode)."
+                }
+            },
+            "required": [
+                "defaultVariant",
+                "enabled",
+                "guardrailBaselineDays",
+                "guardrails",
+                "key",
+                "propertyId",
+                "rolloutPct",
+                "variants"
+            ],
+            "inputProperties": {
+                "audience": {
+                    "type": "string",
+                    "description": "Audience id the flag targets (null = everyone)."
+                },
+                "defaultVariant": {
+                    "type": "string",
+                    "description": "Variant served outside the rollout."
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "On or off."
+                },
+                "guardrailBaselineDays": {
+                    "type": "number",
+                    "description": "Days before the rollout used as the guardrail baseline (1 to 28)."
+                },
+                "guardrails": {
+                    "type": "string",
+                    "description": "JSON list of {event, max_drop_pct}: rollout guardrails compared before/after the rollout; a breach kills the flag."
+                },
+                "key": {
+                    "type": "string",
+                    "description": "Flag key (^[a-z][a-z0-9_.-]{0,63}$)."
+                },
+                "propertyId": {
+                    "type": "string",
+                    "description": "Property id."
+                },
+                "rolloutPct": {
+                    "type": "number",
+                    "description": "Percent of the audience in the rollout."
+                },
+                "variants": {
+                    "type": "string",
+                    "description": "JSON list of {key, weight} (use jsonencode)."
+                }
+            },
+            "requiredInputs": [
+                "defaultVariant",
+                "enabled",
+                "key",
+                "propertyId"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Flag resources.\n",
+                "properties": {
+                    "audience": {
+                        "type": "string",
+                        "description": "Audience id the flag targets (null = everyone)."
+                    },
+                    "defaultVariant": {
+                        "type": "string",
+                        "description": "Variant served outside the rollout."
+                    },
+                    "enabled": {
+                        "type": "boolean",
+                        "description": "On or off."
+                    },
+                    "guardrailBaselineDays": {
+                        "type": "number",
+                        "description": "Days before the rollout used as the guardrail baseline (1 to 28)."
+                    },
+                    "guardrails": {
+                        "type": "string",
+                        "description": "JSON list of {event, max_drop_pct}: rollout guardrails compared before/after the rollout; a breach kills the flag."
+                    },
+                    "key": {
+                        "type": "string",
+                        "description": "Flag key (^[a-z][a-z0-9_.-]{0,63}$)."
+                    },
+                    "propertyId": {
+                        "type": "string",
+                        "description": "Property id."
+                    },
+                    "rolloutPct": {
+                        "type": "number",
+                        "description": "Percent of the audience in the rollout."
+                    },
+                    "variants": {
+                        "type": "string",
+                        "description": "JSON list of {key, weight} (use jsonencode)."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/handoff:Handoff": {
+            "properties": {
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Handoff on or off."
+                },
+                "propertyId": {
+                    "type": "string",
+                    "description": "Property id."
+                }
+            },
+            "required": [
+                "enabled",
+                "propertyId"
+            ],
+            "inputProperties": {
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Handoff on or off."
+                },
+                "propertyId": {
+                    "type": "string",
+                    "description": "Property id."
+                }
+            },
+            "requiredInputs": [
+                "enabled",
+                "propertyId"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Handoff resources.\n",
+                "properties": {
+                    "enabled": {
+                        "type": "boolean",
+                        "description": "Handoff on or off."
+                    },
+                    "propertyId": {
+                        "type": "string",
+                        "description": "Property id."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/identityRules:IdentityRules": {
+            "properties": {
+                "limits": {
+                    "type": "string",
+                    "description": "Per-method link limits as a JSON object."
+                },
+                "priorities": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Methods in priority order: network_handoff, contact_token, account_id, property_id."
+                }
+            },
+            "required": [
+                "limits",
+                "priorities"
+            ],
+            "inputProperties": {
+                "limits": {
+                    "type": "string",
+                    "description": "Per-method link limits as a JSON object."
+                },
+                "priorities": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Methods in priority order: network_handoff, contact_token, account_id, property_id."
+                }
+            },
+            "requiredInputs": [
+                "priorities"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering IdentityRules resources.\n",
+                "properties": {
+                    "limits": {
+                        "type": "string",
+                        "description": "Per-method link limits as a JSON object."
+                    },
+                    "priorities": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Methods in priority order: network_handoff, contact_token, account_id, property_id."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/journey:Journey": {
+            "properties": {
+                "definition": {
+                    "type": "string",
+                    "description": "Journey definition (use jsonencode)."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Journey name."
+                },
+                "status": {
+                    "type": "string",
+                    "description": "draft, live or paused."
+                }
+            },
+            "required": [
+                "name"
+            ],
+            "inputProperties": {
+                "definition": {
+                    "type": "string",
+                    "description": "Journey definition (use jsonencode)."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Journey name."
+                },
+                "status": {
+                    "type": "string",
+                    "description": "draft, live or paused."
+                }
+            },
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Journey resources.\n",
+                "properties": {
+                    "definition": {
+                        "type": "string",
+                        "description": "Journey definition (use jsonencode)."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Journey name."
+                    },
+                    "status": {
+                        "type": "string",
+                        "description": "draft, live or paused."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/lookalikeConfig:LookalikeConfig": {
+            "properties": {
+                "blockWeights": {
+                    "type": "string",
+                    "description": "JSON object of embedding block weights, e.g. jsonencode({A = 0.35, F = 0.12})."
+                },
+                "dpEpsilon": {
+                    "type": "number",
+                    "description": "Laplace noise budget per site-scope query; unset = off (network scope is always noised)."
+                },
+                "horizonDays": {
+                    "type": "number",
+                    "description": "Days after a neighbour's as-of time its outcomes count, 7 to 180."
+                },
+                "k": {
+                    "type": "number",
+                    "description": "Neighbours per query, 50 to 1000."
+                },
+                "networkOptIn": {
+                    "type": "boolean",
+                    "description": "Contribute to and query the network index (org sharing mode network or collab)."
+                },
+                "outcomes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Outcomes computed (conversion, aov, categories, next_items, ...); unset = all."
+                }
+            },
+            "required": [
+                "horizonDays",
+                "k",
+                "networkOptIn"
+            ],
+            "inputProperties": {
+                "blockWeights": {
+                    "type": "string",
+                    "description": "JSON object of embedding block weights, e.g. jsonencode({A = 0.35, F = 0.12})."
+                },
+                "dpEpsilon": {
+                    "type": "number",
+                    "description": "Laplace noise budget per site-scope query; unset = off (network scope is always noised)."
+                },
+                "horizonDays": {
+                    "type": "number",
+                    "description": "Days after a neighbour's as-of time its outcomes count, 7 to 180."
+                },
+                "k": {
+                    "type": "number",
+                    "description": "Neighbours per query, 50 to 1000."
+                },
+                "networkOptIn": {
+                    "type": "boolean",
+                    "description": "Contribute to and query the network index (org sharing mode network or collab)."
+                },
+                "outcomes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Outcomes computed (conversion, aov, categories, next_items, ...); unset = all."
+                }
+            },
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering LookalikeConfig resources.\n",
+                "properties": {
+                    "blockWeights": {
+                        "type": "string",
+                        "description": "JSON object of embedding block weights, e.g. jsonencode({A = 0.35, F = 0.12})."
+                    },
+                    "dpEpsilon": {
+                        "type": "number",
+                        "description": "Laplace noise budget per site-scope query; unset = off (network scope is always noised)."
+                    },
+                    "horizonDays": {
+                        "type": "number",
+                        "description": "Days after a neighbour's as-of time its outcomes count, 7 to 180."
+                    },
+                    "k": {
+                        "type": "number",
+                        "description": "Neighbours per query, 50 to 1000."
+                    },
+                    "networkOptIn": {
+                        "type": "boolean",
+                        "description": "Contribute to and query the network index (org sharing mode network or collab)."
+                    },
+                    "outcomes": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Outcomes computed (conversion, aov, categories, next_items, ...); unset = all."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/lookalikeSeed:LookalikeSeed": {
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "description": "Seed name."
+                },
+                "ref": {
+                    "type": "string",
+                    "description": "Segment, audience or list id, or the predicate."
+                },
+                "source": {
+                    "type": "string",
+                    "description": "segment, audience, list or predicate."
+                }
+            },
+            "required": [
+                "name",
+                "ref",
+                "source"
+            ],
+            "inputProperties": {
+                "name": {
+                    "type": "string",
+                    "description": "Seed name."
+                },
+                "ref": {
+                    "type": "string",
+                    "description": "Segment, audience or list id, or the predicate."
+                },
+                "source": {
+                    "type": "string",
+                    "description": "segment, audience, list or predicate."
+                }
+            },
+            "requiredInputs": [
+                "ref",
+                "source"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering LookalikeSeed resources.\n",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "description": "Seed name."
+                    },
+                    "ref": {
+                        "type": "string",
+                        "description": "Segment, audience or list id, or the predicate."
+                    },
+                    "source": {
+                        "type": "string",
+                        "description": "segment, audience, list or predicate."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/member:Member": {
+            "properties": {
+                "email": {
+                    "type": "string",
+                    "description": "User email."
+                },
+                "environment": {
+                    "type": "string",
+                    "description": "Limit the grant to dev, staging or prod properties."
+                },
+                "propertyId": {
+                    "type": "string",
+                    "description": "Limit the grant to one property."
+                },
+                "role": {
+                    "type": "string",
+                    "description": "owner, admin, analyst, developer, approver or viewer."
+                }
+            },
+            "required": [
+                "email",
+                "role"
+            ],
+            "inputProperties": {
+                "email": {
+                    "type": "string",
+                    "description": "User email."
+                },
+                "environment": {
+                    "type": "string",
+                    "description": "Limit the grant to dev, staging or prod properties."
+                },
+                "propertyId": {
+                    "type": "string",
+                    "description": "Limit the grant to one property."
+                },
+                "role": {
+                    "type": "string",
+                    "description": "owner, admin, analyst, developer, approver or viewer."
+                }
+            },
+            "requiredInputs": [
+                "email",
+                "role"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Member resources.\n",
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "description": "User email."
+                    },
+                    "environment": {
+                        "type": "string",
+                        "description": "Limit the grant to dev, staging or prod properties."
+                    },
+                    "propertyId": {
+                        "type": "string",
+                        "description": "Limit the grant to one property."
+                    },
+                    "role": {
+                        "type": "string",
+                        "description": "owner, admin, analyst, developer, approver or viewer."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/memberPolicy:MemberPolicy": {
+            "properties": {
+                "allowedPurposes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Purposes the org may process (any accepted spelling)."
+                },
+                "licensing": {
+                    "type": "boolean",
+                    "description": "Whether the org licenses data to the network."
+                }
+            },
+            "required": [
+                "allowedPurposes",
+                "licensing"
+            ],
+            "inputProperties": {
+                "allowedPurposes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Purposes the org may process (any accepted spelling)."
+                },
+                "licensing": {
+                    "type": "boolean",
+                    "description": "Whether the org licenses data to the network."
+                }
+            },
+            "requiredInputs": [
+                "allowedPurposes"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering MemberPolicy resources.\n",
+                "properties": {
+                    "allowedPurposes": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Purposes the org may process (any accepted spelling)."
+                    },
+                    "licensing": {
+                        "type": "boolean",
+                        "description": "Whether the org licenses data to the network."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/prediction:Prediction": {
+            "properties": {
+                "epochs": {
+                    "type": "number",
+                    "description": "Training epochs."
+                },
+                "features": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Feature names."
+                },
+                "holdoutPct": {
+                    "type": "number",
+                    "description": "Holdout percent."
+                },
+                "l2": {
+                    "type": "number",
+                    "description": "L2 regularisation."
+                },
+                "learningRate": {
+                    "type": "number",
+                    "description": "Learning rate."
+                },
+                "minExamples": {
+                    "type": "number",
+                    "description": "Minimum training examples."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Model name."
+                },
+                "purpose": {
+                    "type": "string",
+                    "description": "PURPOSE_* the model serves."
+                }
+            },
+            "required": [
+                "epochs",
+                "features",
+                "holdoutPct",
+                "l2",
+                "learningRate",
+                "minExamples",
+                "name",
+                "purpose"
+            ],
+            "inputProperties": {
+                "epochs": {
+                    "type": "number",
+                    "description": "Training epochs."
+                },
+                "features": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Feature names."
+                },
+                "holdoutPct": {
+                    "type": "number",
+                    "description": "Holdout percent."
+                },
+                "l2": {
+                    "type": "number",
+                    "description": "L2 regularisation."
+                },
+                "learningRate": {
+                    "type": "number",
+                    "description": "Learning rate."
+                },
+                "minExamples": {
+                    "type": "number",
+                    "description": "Minimum training examples."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Model name."
+                },
+                "purpose": {
+                    "type": "string",
+                    "description": "PURPOSE_* the model serves."
+                }
+            },
+            "requiredInputs": [
+                "features",
+                "purpose"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Prediction resources.\n",
+                "properties": {
+                    "epochs": {
+                        "type": "number",
+                        "description": "Training epochs."
+                    },
+                    "features": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Feature names."
+                    },
+                    "holdoutPct": {
+                        "type": "number",
+                        "description": "Holdout percent."
+                    },
+                    "l2": {
+                        "type": "number",
+                        "description": "L2 regularisation."
+                    },
+                    "learningRate": {
+                        "type": "number",
+                        "description": "Learning rate."
+                    },
+                    "minExamples": {
+                        "type": "number",
+                        "description": "Minimum training examples."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Model name."
+                    },
+                    "purpose": {
+                        "type": "string",
+                        "description": "PURPOSE_* the model serves."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/preferenceCentre:PreferenceCentre": {
+            "properties": {
+                "accent": {
+                    "type": "string",
+                    "description": "Accent colour (#rrggbb)."
+                },
+                "background": {
+                    "type": "string",
+                    "description": "Background colour (#rrggbb)."
+                },
+                "frameAncestors": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "https origins allowed to frame the page."
+                },
+                "logoUrl": {
+                    "type": "string",
+                    "description": "https logo URL."
+                },
+                "text": {
+                    "type": "string",
+                    "description": "Text colour (#rrggbb)."
+                },
+                "theme": {
+                    "type": "string",
+                    "description": "light, dark or auto."
+                },
+                "title": {
+                    "type": "string",
+                    "description": "Page title."
+                }
+            },
+            "required": [
+                "theme"
+            ],
+            "inputProperties": {
+                "accent": {
+                    "type": "string",
+                    "description": "Accent colour (#rrggbb)."
+                },
+                "background": {
+                    "type": "string",
+                    "description": "Background colour (#rrggbb)."
+                },
+                "frameAncestors": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "https origins allowed to frame the page."
+                },
+                "logoUrl": {
+                    "type": "string",
+                    "description": "https logo URL."
+                },
+                "text": {
+                    "type": "string",
+                    "description": "Text colour (#rrggbb)."
+                },
+                "theme": {
+                    "type": "string",
+                    "description": "light, dark or auto."
+                },
+                "title": {
+                    "type": "string",
+                    "description": "Page title."
+                }
+            },
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering PreferenceCentre resources.\n",
+                "properties": {
+                    "accent": {
+                        "type": "string",
+                        "description": "Accent colour (#rrggbb)."
+                    },
+                    "background": {
+                        "type": "string",
+                        "description": "Background colour (#rrggbb)."
+                    },
+                    "frameAncestors": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "https origins allowed to frame the page."
+                    },
+                    "logoUrl": {
+                        "type": "string",
+                        "description": "https logo URL."
+                    },
+                    "text": {
+                        "type": "string",
+                        "description": "Text colour (#rrggbb)."
+                    },
+                    "theme": {
+                        "type": "string",
+                        "description": "light, dark or auto."
+                    },
+                    "title": {
+                        "type": "string",
+                        "description": "Page title."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/preferenceDefinition:PreferenceDefinition": {
+            "properties": {
+                "alloweds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Allowed values (enum)."
+                },
+                "description": {
+                    "type": "string",
+                    "description": "What the preference means."
+                },
+                "key": {
+                    "type": "string",
+                    "description": "Preference key."
+                },
+                "type": {
+                    "type": "string",
+                    "description": "boolean, string, number or enum."
+                }
+            },
+            "required": [
+                "description",
+                "key",
+                "type"
+            ],
+            "inputProperties": {
+                "alloweds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Allowed values (enum)."
+                },
+                "description": {
+                    "type": "string",
+                    "description": "What the preference means."
+                },
+                "key": {
+                    "type": "string",
+                    "description": "Preference key."
+                },
+                "type": {
+                    "type": "string",
+                    "description": "boolean, string, number or enum."
+                }
+            },
+            "requiredInputs": [
+                "key",
+                "type"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering PreferenceDefinition resources.\n",
+                "properties": {
+                    "alloweds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Allowed values (enum)."
+                    },
+                    "description": {
+                        "type": "string",
+                        "description": "What the preference means."
+                    },
+                    "key": {
+                        "type": "string",
+                        "description": "Preference key."
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "boolean, string, number or enum."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/property:Property": {
+            "properties": {
+                "createdAt": {
+                    "type": "string",
+                    "description": "Creation time."
+                },
+                "domains": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Verified domains."
+                },
+                "environment": {
+                    "type": "string",
+                    "description": "dev, staging or prod."
+                },
+                "nicheNode": {
+                    "type": "string",
+                    "description": "Taxonomy node id (GET /api/v1/network/taxonomy), e.g. commerce.fashion."
+                },
+                "orgId": {
+                    "type": "string",
+                    "description": "Owning organization (the provider's org)."
+                },
+                "publicKey": {
+                    "type": "string",
+                    "description": "Public key."
+                },
+                "sharingMode": {
+                    "type": "string",
+                    "description": "private (nothing leaves the org), network (consenting visitors' interests cross) or collab (network plus approved clean rooms). See /docs/network."
+                },
+                "trustedProxies": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Egress IPs or CIDRs of your own first-party proxy (up to 20); the edge reads the visitor's address from its X-Forwarded-For."
+                }
+            },
+            "required": [
+                "createdAt",
+                "domains",
+                "environment",
+                "orgId",
+                "publicKey",
+                "sharingMode",
+                "trustedProxies"
+            ],
+            "inputProperties": {
+                "environment": {
+                    "type": "string",
+                    "description": "dev, staging or prod."
+                },
+                "nicheNode": {
+                    "type": "string",
+                    "description": "Taxonomy node id (GET /api/v1/network/taxonomy), e.g. commerce.fashion."
+                },
+                "sharingMode": {
+                    "type": "string",
+                    "description": "private (nothing leaves the org), network (consenting visitors' interests cross) or collab (network plus approved clean rooms). See /docs/network."
+                },
+                "trustedProxies": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Egress IPs or CIDRs of your own first-party proxy (up to 20); the edge reads the visitor's address from its X-Forwarded-For."
+                }
+            },
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Property resources.\n",
+                "properties": {
+                    "createdAt": {
+                        "type": "string",
+                        "description": "Creation time."
+                    },
+                    "domains": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Verified domains."
+                    },
+                    "environment": {
+                        "type": "string",
+                        "description": "dev, staging or prod."
+                    },
+                    "nicheNode": {
+                        "type": "string",
+                        "description": "Taxonomy node id (GET /api/v1/network/taxonomy), e.g. commerce.fashion."
+                    },
+                    "orgId": {
+                        "type": "string",
+                        "description": "Owning organization (the provider's org)."
+                    },
+                    "publicKey": {
+                        "type": "string",
+                        "description": "Public key."
+                    },
+                    "sharingMode": {
+                        "type": "string",
+                        "description": "private (nothing leaves the org), network (consenting visitors' interests cross) or collab (network plus approved clean rooms). See /docs/network."
+                    },
+                    "trustedProxies": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Egress IPs or CIDRs of your own first-party proxy (up to 20); the edge reads the visitor's address from its X-Forwarded-For."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/recommendationSlot:RecommendationSlot": {
+            "properties": {
+                "catalog": {
+                    "type": "string",
+                    "description": "Catalog name."
+                },
+                "filters": {
+                    "type": "string",
+                    "description": "Filters as JSON (use jsonencode)."
+                },
+                "flagKey": {
+                    "type": "string",
+                    "description": "Flag whose variants pick the strategy."
+                },
+                "limit": {
+                    "type": "number",
+                    "description": "Items returned, 1-100."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Slot name."
+                },
+                "rules": {
+                    "type": "string",
+                    "description": "Merchandising rules as JSON."
+                },
+                "strategy": {
+                    "type": "string",
+                    "description": "Default strategy."
+                },
+                "variantStrategies": {
+                    "type": "string",
+                    "description": "Variant key \u003e strategy, as JSON."
+                }
+            },
+            "required": [
+                "catalog",
+                "filters",
+                "limit",
+                "name",
+                "rules",
+                "strategy",
+                "variantStrategies"
+            ],
+            "inputProperties": {
+                "catalog": {
+                    "type": "string",
+                    "description": "Catalog name."
+                },
+                "filters": {
+                    "type": "string",
+                    "description": "Filters as JSON (use jsonencode)."
+                },
+                "flagKey": {
+                    "type": "string",
+                    "description": "Flag whose variants pick the strategy."
+                },
+                "limit": {
+                    "type": "number",
+                    "description": "Items returned, 1-100."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Slot name."
+                },
+                "rules": {
+                    "type": "string",
+                    "description": "Merchandising rules as JSON."
+                },
+                "strategy": {
+                    "type": "string",
+                    "description": "Default strategy."
+                },
+                "variantStrategies": {
+                    "type": "string",
+                    "description": "Variant key \u003e strategy, as JSON."
+                }
+            },
+            "requiredInputs": [
+                "catalog"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering RecommendationSlot resources.\n",
+                "properties": {
+                    "catalog": {
+                        "type": "string",
+                        "description": "Catalog name."
+                    },
+                    "filters": {
+                        "type": "string",
+                        "description": "Filters as JSON (use jsonencode)."
+                    },
+                    "flagKey": {
+                        "type": "string",
+                        "description": "Flag whose variants pick the strategy."
+                    },
+                    "limit": {
+                        "type": "number",
+                        "description": "Items returned, 1-100."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Slot name."
+                    },
+                    "rules": {
+                        "type": "string",
+                        "description": "Merchandising rules as JSON."
+                    },
+                    "strategy": {
+                        "type": "string",
+                        "description": "Default strategy."
+                    },
+                    "variantStrategies": {
+                        "type": "string",
+                        "description": "Variant key \u003e strategy, as JSON."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/schema:Schema": {
+            "properties": {
+                "defaultSharing": {
+                    "type": "string",
+                    "description": "private or network."
+                },
+                "eventName": {
+                    "type": "string",
+                    "description": "Event name (snake/dot case)."
+                },
+                "jsonSchema": {
+                    "type": "string",
+                    "description": "JSON Schema as a JSON object string (use jsonencode)."
+                },
+                "status": {
+                    "type": "string",
+                    "description": "Schema status."
+                },
+                "version": {
+                    "type": "integer",
+                    "description": "Latest version."
+                }
+            },
+            "required": [
+                "defaultSharing",
+                "eventName",
+                "jsonSchema",
+                "status",
+                "version"
+            ],
+            "inputProperties": {
+                "defaultSharing": {
+                    "type": "string",
+                    "description": "private or network."
+                },
+                "eventName": {
+                    "type": "string",
+                    "description": "Event name (snake/dot case)."
+                },
+                "jsonSchema": {
+                    "type": "string",
+                    "description": "JSON Schema as a JSON object string (use jsonencode)."
+                }
+            },
+            "requiredInputs": [
+                "eventName",
+                "jsonSchema"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Schema resources.\n",
+                "properties": {
+                    "defaultSharing": {
+                        "type": "string",
+                        "description": "private or network."
+                    },
+                    "eventName": {
+                        "type": "string",
+                        "description": "Event name (snake/dot case)."
+                    },
+                    "jsonSchema": {
+                        "type": "string",
+                        "description": "JSON Schema as a JSON object string (use jsonencode)."
+                    },
+                    "status": {
+                        "type": "string",
+                        "description": "Schema status."
+                    },
+                    "version": {
+                        "type": "integer",
+                        "description": "Latest version."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/schemaSettings:SchemaSettings": {
+            "properties": {
+                "compatibility": {
+                    "type": "string",
+                    "description": "none, minor or major."
+                },
+                "eventName": {
+                    "type": "string",
+                    "description": "Event name."
+                },
+                "sensitive": {
+                    "type": "string",
+                    "description": "Attribute \u003e purposes allowed to keep it (an empty list drops it for every purpose); use jsonencode."
+                }
+            },
+            "required": [
+                "compatibility",
+                "eventName"
+            ],
+            "inputProperties": {
+                "compatibility": {
+                    "type": "string",
+                    "description": "none, minor or major."
+                },
+                "eventName": {
+                    "type": "string",
+                    "description": "Event name."
+                },
+                "sensitive": {
+                    "type": "string",
+                    "description": "Attribute \u003e purposes allowed to keep it (an empty list drops it for every purpose); use jsonencode."
+                }
+            },
+            "requiredInputs": [
+                "eventName"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering SchemaSettings resources.\n",
+                "properties": {
+                    "compatibility": {
+                        "type": "string",
+                        "description": "none, minor or major."
+                    },
+                    "eventName": {
+                        "type": "string",
+                        "description": "Event name."
+                    },
+                    "sensitive": {
+                        "type": "string",
+                        "description": "Attribute \u003e purposes allowed to keep it (an empty list drops it for every purpose); use jsonencode."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/sdkConfig:SdkConfig": {
+            "properties": {
+                "config": {
+                    "type": "string",
+                    "description": "The document as JSON (enabled, sampling, allowEvents, autocapture, ...; use jsonencode)."
+                },
+                "propertyId": {
+                    "type": "string",
+                    "description": "Property id."
+                }
+            },
+            "required": [
+                "config",
+                "propertyId"
+            ],
+            "inputProperties": {
+                "config": {
+                    "type": "string",
+                    "description": "The document as JSON (enabled, sampling, allowEvents, autocapture, ...; use jsonencode)."
+                },
+                "propertyId": {
+                    "type": "string",
+                    "description": "Property id."
+                }
+            },
+            "requiredInputs": [
+                "config",
+                "propertyId"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering SdkConfig resources.\n",
+                "properties": {
+                    "config": {
+                        "type": "string",
+                        "description": "The document as JSON (enabled, sampling, allowEvents, autocapture, ...; use jsonencode)."
+                    },
+                    "propertyId": {
+                        "type": "string",
+                        "description": "Property id."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/source:Source": {
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "description": "Source name (immutable)."
+                },
+                "prefix": {
+                    "type": "string",
+                    "description": "Public key prefix."
+                },
+                "propertyId": {
+                    "type": "string",
+                    "description": "Property the key is bound to."
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Tags."
+                },
+                "writeKey": {
+                    "type": "string",
+                    "description": "The write key secret. Returned only at creation, so it is empty after import.",
+                    "secret": true
+                }
+            },
+            "required": [
+                "name",
+                "prefix",
+                "writeKey"
+            ],
+            "inputProperties": {
+                "name": {
+                    "type": "string",
+                    "description": "Source name (immutable)."
+                },
+                "propertyId": {
+                    "type": "string",
+                    "description": "Property the key is bound to."
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Tags."
+                }
+            },
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Source resources.\n",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "description": "Source name (immutable)."
+                    },
+                    "prefix": {
+                        "type": "string",
+                        "description": "Public key prefix."
+                    },
+                    "propertyId": {
+                        "type": "string",
+                        "description": "Property the key is bound to."
+                    },
+                    "tags": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Tags."
+                    },
+                    "writeKey": {
+                        "type": "string",
+                        "description": "The write key secret. Returned only at creation, so it is empty after import.",
+                        "secret": true
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/transformation:Transformation": {
+            "properties": {
+                "eventName": {
+                    "type": "string",
+                    "description": "Event it applies to, `*` for all."
+                },
+                "kind": {
+                    "type": "string",
+                    "description": "dsl or js."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Unique name."
+                },
+                "source": {
+                    "type": "string",
+                    "description": "JavaScript source (kind = js)."
+                },
+                "spec": {
+                    "type": "string",
+                    "description": "DSL spec as a JSON object with \u003cspan pulumi-lang-nodejs=\"`ops`\" pulumi-lang-dotnet=\"`Ops`\" pulumi-lang-go=\"`ops`\" pulumi-lang-python=\"`ops`\" pulumi-lang-yaml=\"`ops`\" pulumi-lang-java=\"`ops`\" pulumi-lang-hcl=\"`ops`\"\u003e`ops`\u003c/span\u003e (kind = dsl)."
+                },
+                "version": {
+                    "type": "integer",
+                    "description": "Active version."
+                }
+            },
+            "required": [
+                "eventName",
+                "kind",
+                "name",
+                "source",
+                "spec",
+                "version"
+            ],
+            "inputProperties": {
+                "eventName": {
+                    "type": "string",
+                    "description": "Event it applies to, `*` for all."
+                },
+                "kind": {
+                    "type": "string",
+                    "description": "dsl or js."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Unique name."
+                },
+                "source": {
+                    "type": "string",
+                    "description": "JavaScript source (kind = js)."
+                },
+                "spec": {
+                    "type": "string",
+                    "description": "DSL spec as a JSON object with \u003cspan pulumi-lang-nodejs=\"`ops`\" pulumi-lang-dotnet=\"`Ops`\" pulumi-lang-go=\"`ops`\" pulumi-lang-python=\"`ops`\" pulumi-lang-yaml=\"`ops`\" pulumi-lang-java=\"`ops`\" pulumi-lang-hcl=\"`ops`\"\u003e`ops`\u003c/span\u003e (kind = dsl)."
+                }
+            },
+            "requiredInputs": [
+                "kind"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Transformation resources.\n",
+                "properties": {
+                    "eventName": {
+                        "type": "string",
+                        "description": "Event it applies to, `*` for all."
+                    },
+                    "kind": {
+                        "type": "string",
+                        "description": "dsl or js."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Unique name."
+                    },
+                    "source": {
+                        "type": "string",
+                        "description": "JavaScript source (kind = js)."
+                    },
+                    "spec": {
+                        "type": "string",
+                        "description": "DSL spec as a JSON object with \u003cspan pulumi-lang-nodejs=\"`ops`\" pulumi-lang-dotnet=\"`Ops`\" pulumi-lang-go=\"`ops`\" pulumi-lang-python=\"`ops`\" pulumi-lang-yaml=\"`ops`\" pulumi-lang-java=\"`ops`\" pulumi-lang-hcl=\"`ops`\"\u003e`ops`\u003c/span\u003e (kind = dsl)."
+                    },
+                    "version": {
+                        "type": "integer",
+                        "description": "Active version."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/warehouseConnection:WarehouseConnection": {
+            "properties": {
+                "config": {
+                    "type": "string",
+                    "description": "Non-secret settings as a JSON object of strings (bucket, region, project...)."
+                },
+                "driver": {
+                    "type": "string",
+                    "description": "postgres, mysql, bigquery, snowflake, databricks, s3, gcs or azure."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Connection name."
+                },
+                "secrets": {
+                    "type": "string",
+                    "description": "Secret values as a JSON object of strings (dsn, password, key...).",
+                    "secret": true
+                }
+            },
+            "required": [
+                "config",
+                "driver",
+                "name",
+                "secrets"
+            ],
+            "inputProperties": {
+                "config": {
+                    "type": "string",
+                    "description": "Non-secret settings as a JSON object of strings (bucket, region, project...)."
+                },
+                "driver": {
+                    "type": "string",
+                    "description": "postgres, mysql, bigquery, snowflake, databricks, s3, gcs or azure."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Connection name."
+                },
+                "secrets": {
+                    "type": "string",
+                    "description": "Secret values as a JSON object of strings (dsn, password, key...).",
+                    "secret": true
+                }
+            },
+            "requiredInputs": [
+                "driver",
+                "secrets"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering WarehouseConnection resources.\n",
+                "properties": {
+                    "config": {
+                        "type": "string",
+                        "description": "Non-secret settings as a JSON object of strings (bucket, region, project...)."
+                    },
+                    "driver": {
+                        "type": "string",
+                        "description": "postgres, mysql, bigquery, snowflake, databricks, s3, gcs or azure."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Connection name."
+                    },
+                    "secrets": {
+                        "type": "string",
+                        "description": "Secret values as a JSON object of strings (dsn, password, key...).",
+                        "secret": true
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/warehouseExport:WarehouseExport": {
+            "properties": {
+                "active": {
+                    "type": "boolean",
+                    "description": "Whether the export runs."
+                },
+                "connectionId": {
+                    "type": "string",
+                    "description": "Warehouse connection id."
+                },
+                "dataset": {
+                    "type": "string",
+                    "description": "events, profiles,\u003cspan pulumi-lang-nodejs=\" audienceMembership \" pulumi-lang-dotnet=\" AudienceMembership \" pulumi-lang-go=\" audienceMembership \" pulumi-lang-python=\" audience_membership \" pulumi-lang-yaml=\" audienceMembership \" pulumi-lang-java=\" audienceMembership \" pulumi-lang-hcl=\" audience_membership \"\u003e audienceMembership \u003c/span\u003eor consent_receipts."
+                },
+                "format": {
+                    "type": "string",
+                    "description": "ndjson.gz or csv."
+                },
+                "intervalSeconds": {
+                    "type": "number",
+                    "description": "Run interval in seconds."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Export name."
+                },
+                "prefix": {
+                    "type": "string",
+                    "description": "Object key prefix."
+                },
+                "purpose": {
+                    "type": "string",
+                    "description": "Consent purpose the export runs under."
+                }
+            },
+            "required": [
+                "active",
+                "connectionId",
+                "dataset",
+                "format",
+                "name",
+                "prefix"
+            ],
+            "inputProperties": {
+                "active": {
+                    "type": "boolean",
+                    "description": "Whether the export runs."
+                },
+                "connectionId": {
+                    "type": "string",
+                    "description": "Warehouse connection id."
+                },
+                "dataset": {
+                    "type": "string",
+                    "description": "events, profiles,\u003cspan pulumi-lang-nodejs=\" audienceMembership \" pulumi-lang-dotnet=\" AudienceMembership \" pulumi-lang-go=\" audienceMembership \" pulumi-lang-python=\" audience_membership \" pulumi-lang-yaml=\" audienceMembership \" pulumi-lang-java=\" audienceMembership \" pulumi-lang-hcl=\" audience_membership \"\u003e audienceMembership \u003c/span\u003eor consent_receipts."
+                },
+                "format": {
+                    "type": "string",
+                    "description": "ndjson.gz or csv."
+                },
+                "intervalSeconds": {
+                    "type": "number",
+                    "description": "Run interval in seconds."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Export name."
+                },
+                "prefix": {
+                    "type": "string",
+                    "description": "Object key prefix."
+                },
+                "purpose": {
+                    "type": "string",
+                    "description": "Consent purpose the export runs under."
+                }
+            },
+            "requiredInputs": [
+                "connectionId",
+                "dataset"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering WarehouseExport resources.\n",
+                "properties": {
+                    "active": {
+                        "type": "boolean",
+                        "description": "Whether the export runs."
+                    },
+                    "connectionId": {
+                        "type": "string",
+                        "description": "Warehouse connection id."
+                    },
+                    "dataset": {
+                        "type": "string",
+                        "description": "events, profiles,\u003cspan pulumi-lang-nodejs=\" audienceMembership \" pulumi-lang-dotnet=\" AudienceMembership \" pulumi-lang-go=\" audienceMembership \" pulumi-lang-python=\" audience_membership \" pulumi-lang-yaml=\" audienceMembership \" pulumi-lang-java=\" audienceMembership \" pulumi-lang-hcl=\" audience_membership \"\u003e audienceMembership \u003c/span\u003eor consent_receipts."
+                    },
+                    "format": {
+                        "type": "string",
+                        "description": "ndjson.gz or csv."
+                    },
+                    "intervalSeconds": {
+                        "type": "number",
+                        "description": "Run interval in seconds."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Export name."
+                    },
+                    "prefix": {
+                        "type": "string",
+                        "description": "Object key prefix."
+                    },
+                    "purpose": {
+                        "type": "string",
+                        "description": "Consent purpose the export runs under."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/warehouseModel:WarehouseModel": {
+            "properties": {
+                "connectionId": {
+                    "type": "string",
+                    "description": "Self-serve warehouse connection (sealed credentials) to pull from."
+                },
+                "driver": {
+                    "type": "string",
+                    "description": "postgres, mysql, bigquery, snowflake or databricks."
+                },
+                "dsnEnv": {
+                    "type": "string",
+                    "description": "Deprecated, operator-only: name of a BV_WH_* env var; refused unless the operator enables it. Use connection_id."
+                },
+                "intervalSeconds": {
+                    "type": "number",
+                    "description": "Sync interval."
+                },
+                "mapping": {
+                    "type": "string",
+                    "description": "Column mapping (subjectColumn, purposes...) as JSON."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Model name."
+                },
+                "primaryKeys": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Primary key columns."
+                },
+                "propertyId": {
+                    "type": "string",
+                    "description": "Property the events land in."
+                },
+                "query": {
+                    "type": "string",
+                    "description": "SQL query."
+                },
+                "watermarkColumn": {
+                    "type": "string",
+                    "description": "Incremental sync column."
+                }
+            },
+            "required": [
+                "driver",
+                "intervalSeconds",
+                "mapping",
+                "name",
+                "primaryKeys",
+                "propertyId",
+                "query"
+            ],
+            "inputProperties": {
+                "connectionId": {
+                    "type": "string",
+                    "description": "Self-serve warehouse connection (sealed credentials) to pull from."
+                },
+                "driver": {
+                    "type": "string",
+                    "description": "postgres, mysql, bigquery, snowflake or databricks."
+                },
+                "dsnEnv": {
+                    "type": "string",
+                    "description": "Deprecated, operator-only: name of a BV_WH_* env var; refused unless the operator enables it. Use connection_id."
+                },
+                "intervalSeconds": {
+                    "type": "number",
+                    "description": "Sync interval."
+                },
+                "mapping": {
+                    "type": "string",
+                    "description": "Column mapping (subjectColumn, purposes...) as JSON."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Model name."
+                },
+                "primaryKeys": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Primary key columns."
+                },
+                "propertyId": {
+                    "type": "string",
+                    "description": "Property the events land in."
+                },
+                "query": {
+                    "type": "string",
+                    "description": "SQL query."
+                },
+                "watermarkColumn": {
+                    "type": "string",
+                    "description": "Incremental sync column."
+                }
+            },
+            "requiredInputs": [
+                "driver",
+                "mapping",
+                "primaryKeys",
+                "propertyId",
+                "query"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering WarehouseModel resources.\n",
+                "properties": {
+                    "connectionId": {
+                        "type": "string",
+                        "description": "Self-serve warehouse connection (sealed credentials) to pull from."
+                    },
+                    "driver": {
+                        "type": "string",
+                        "description": "postgres, mysql, bigquery, snowflake or databricks."
+                    },
+                    "dsnEnv": {
+                        "type": "string",
+                        "description": "Deprecated, operator-only: name of a BV_WH_* env var; refused unless the operator enables it. Use connection_id."
+                    },
+                    "intervalSeconds": {
+                        "type": "number",
+                        "description": "Sync interval."
+                    },
+                    "mapping": {
+                        "type": "string",
+                        "description": "Column mapping (subjectColumn, purposes...) as JSON."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Model name."
+                    },
+                    "primaryKeys": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Primary key columns."
+                    },
+                    "propertyId": {
+                        "type": "string",
+                        "description": "Property the events land in."
+                    },
+                    "query": {
+                        "type": "string",
+                        "description": "SQL query."
+                    },
+                    "watermarkColumn": {
+                        "type": "string",
+                        "description": "Incremental sync column."
+                    }
+                },
+                "type": "object"
+            }
+        }
+    },
+    "functions": {
+        "bivrotha:index/getAudiences:getAudiences": {
+            "outputs": {
+                "description": "A collection of values returned by getAudiences.\n",
+                "properties": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "total": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "items",
+                    "total"
+                ],
+                "type": "object"
+            }
+        },
+        "bivrotha:index/getCatalogs:getCatalogs": {
+            "outputs": {
+                "description": "A collection of values returned by getCatalogs.\n",
+                "properties": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "total": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "items",
+                    "total"
+                ],
+                "type": "object"
+            }
+        },
+        "bivrotha:index/getComputedTraits:getComputedTraits": {
+            "outputs": {
+                "description": "A collection of values returned by getComputedTraits.\n",
+                "properties": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "total": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "items",
+                    "total"
+                ],
+                "type": "object"
+            }
+        },
+        "bivrotha:index/getConsentPurposes:getConsentPurposes": {
+            "outputs": {
+                "description": "A collection of values returned by getConsentPurposes.\n",
+                "properties": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "total": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "items",
+                    "total"
+                ],
+                "type": "object"
+            }
+        },
+        "bivrotha:index/getDestinations:getDestinations": {
+            "outputs": {
+                "description": "A collection of values returned by getDestinations.\n",
+                "properties": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "total": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "items",
+                    "total"
+                ],
+                "type": "object"
+            }
+        },
+        "bivrotha:index/getProperties:getProperties": {
+            "outputs": {
+                "description": "A collection of values returned by getProperties.\n",
+                "properties": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "total": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "items",
+                    "total"
+                ],
+                "type": "object"
+            }
+        },
+        "bivrotha:index/getProperty:getProperty": {
+            "inputs": {
+                "description": "A collection of arguments for invoking getProperty.\n",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id"
+                ]
+            },
+            "outputs": {
+                "description": "A collection of values returned by getProperty.\n",
+                "properties": {
+                    "createdAt": {
+                        "type": "string"
+                    },
+                    "domains": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "environment": {
+                        "type": "string"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "nicheNode": {
+                        "type": "string"
+                    },
+                    "orgId": {
+                        "type": "string"
+                    },
+                    "publicKey": {
+                        "type": "string"
+                    },
+                    "sharingMode": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "createdAt",
+                    "domains",
+                    "environment",
+                    "id",
+                    "nicheNode",
+                    "orgId",
+                    "publicKey",
+                    "sharingMode"
+                ],
+                "type": "object"
+            }
+        },
+        "bivrotha:index/getRecommendationSlots:getRecommendationSlots": {
+            "outputs": {
+                "description": "A collection of values returned by getRecommendationSlots.\n",
+                "properties": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "total": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "items",
+                    "total"
+                ],
+                "type": "object"
+            }
+        },
+        "bivrotha:index/getSchema:getSchema": {
+            "inputs": {
+                "description": "A collection of arguments for invoking getSchema.\n",
+                "properties": {
+                    "eventName": {
+                        "type": "string"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "eventName"
+                ]
+            },
+            "outputs": {
+                "description": "A collection of values returned by getSchema.\n",
+                "properties": {
+                    "defaultSharing": {
+                        "type": "string"
+                    },
+                    "eventName": {
+                        "type": "string"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "jsonSchema": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "version": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "defaultSharing",
+                    "eventName",
+                    "id",
+                    "jsonSchema",
+                    "status",
+                    "version"
+                ],
+                "type": "object"
+            }
+        },
+        "bivrotha:index/getSources:getSources": {
+            "outputs": {
+                "description": "A collection of values returned by getSources.\n",
+                "properties": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "total": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "items",
+                    "total"
+                ],
+                "type": "object"
+            }
+        },
+        "bivrotha:index/getWarehouseConnections:getWarehouseConnections": {
+            "outputs": {
+                "description": "A collection of values returned by getWarehouseConnections.\n",
+                "properties": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "total": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "items",
+                    "total"
+                ],
+                "type": "object"
+            }
+        },
+        "pulumi:providers:bivrotha/terraformConfig": {
+            "description": "This function returns a Terraform config object with terraform-namecased keys,to be used with the Terraform Module Provider.",
+            "inputs": {
+                "properties": {
+                    "__self__": {
+                        "type": "ref",
+                        "$ref": "#/provider"
+                    }
+                },
+                "type": "pulumi:providers:bivrotha/terraformConfig",
+                "required": [
+                    "__self__"
+                ]
+            },
+            "outputs": {
+                "properties": {
+                    "result": {
+                        "additionalProperties": {
+                            "$ref": "pulumi.json#/Any"
+                        },
+                        "type": "object"
+                    }
+                },
+                "required": [
+                    "result"
+                ],
+                "type": "object"
+            }
+        }
+    }
+}
