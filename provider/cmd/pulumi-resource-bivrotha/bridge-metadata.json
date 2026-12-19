@@ -29,6 +29,14 @@
                     }
                 }
             },
+            "bivrotha_consent_region_group": {
+                "current": "bivrotha:index/consentRegionGroup:ConsentRegionGroup",
+                "fields": {
+                    "members": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "bivrotha_consent_settings": {
                 "current": "bivrotha:index/consentSettings:ConsentSettings"
             },
@@ -211,6 +219,7 @@
             "bivrotha_catalog_feed": {},
             "bivrotha_computed_trait": {},
             "bivrotha_connector_source": {},
+            "bivrotha_consent_region_group": {},
             "bivrotha_consent_settings": {},
             "bivrotha_destination": {},
             "bivrotha_event_policy": {},

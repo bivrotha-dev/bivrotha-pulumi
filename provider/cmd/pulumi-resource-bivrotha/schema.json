@@ -724,6 +724,72 @@
                 "type": "object"
             }
         },
+        "bivrotha:index/consentRegionGroup:ConsentRegionGroup": {
+            "properties": {
+                "description": {
+                    "type": "string",
+                    "description": "Free text, up to 200 characters."
+                },
+                "members": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Countries (DE), subdivisions (CA-QC) and built-in group names (EEA, UK). Groups do not nest."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Group name: 4 to 32 characters (A-Z, 0-9, _), starting with a letter."
+                }
+            },
+            "required": [
+                "description",
+                "members",
+                "name"
+            ],
+            "inputProperties": {
+                "description": {
+                    "type": "string",
+                    "description": "Free text, up to 200 characters."
+                },
+                "members": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Countries (DE), subdivisions (CA-QC) and built-in group names (EEA, UK). Groups do not nest."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Group name: 4 to 32 characters (A-Z, 0-9, _), starting with a letter."
+                }
+            },
+            "requiredInputs": [
+                "members",
+                "name"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering ConsentRegionGroup resources.\n",
+                "properties": {
+                    "description": {
+                        "type": "string",
+                        "description": "Free text, up to 200 characters."
+                    },
+                    "members": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Countries (DE), subdivisions (CA-QC) and built-in group names (EEA, UK). Groups do not nest."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Group name: 4 to 32 characters (A-Z, 0-9, _), starting with a letter."
+                    }
+                },
+                "type": "object"
+            }
+        },
         "bivrotha:index/consentSettings:ConsentSettings": {
             "properties": {
                 "cmpWithdrawal": {
@@ -741,13 +807,18 @@
                 "regions": {
                     "type": "string",
                     "description": "JSON list of {region, mode (opt_in|opt_out), defaultPurposes, honorGpc, honorDnt, verifyConsentRef}; give every field so it reads back equal."
+                },
+                "version": {
+                    "type": "string",
+                    "description": "The version of the property's region policies after the last change (CS-9): GET /consent/settings/versions lists them, and POST /consent/settings/versions/{n}/activate restores one."
                 }
             },
             "required": [
                 "cmpWithdrawal",
                 "onRevoke",
                 "propertyId",
-                "regions"
+                "regions",
+                "version"
             ],
             "inputProperties": {
                 "cmpWithdrawal": {
@@ -789,6 +860,10 @@
                     "regions": {
                         "type": "string",
                         "description": "JSON list of {region, mode (opt_in|opt_out), defaultPurposes, honorGpc, honorDnt, verifyConsentRef}; give every field so it reads back equal."
+                    },
+                    "version": {
+                        "type": "string",
+                        "description": "The version of the property's region policies after the last change (CS-9): GET /consent/settings/versions lists them, and POST /consent/settings/versions/{n}/activate restores one."
                     }
                 },
                 "type": "object"
