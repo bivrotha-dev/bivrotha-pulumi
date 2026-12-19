@@ -17,5 +17,6 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 ### Added
 
 - `Org` (from `bivrotha_org`): the org's notice contacts by category (`technicalContacts`, `billingContacts`, `securityContacts`, `privacyContacts`).
+- `Milestones` (from `bivrotha_milestones`): the org's first-time events in stage order (MK-18).
 - `LookalikeConfig` and `LookalikeSeed` (from `bivrotha_lookalike_config` / `bivrotha_lookalike_seed`).
 - Provider generated from the Terraform provider with pulumi-terraform-bridge; npm, PyPI, NuGet and Go packages.
