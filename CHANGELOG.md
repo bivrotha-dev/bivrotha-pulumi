@@ -12,6 +12,10 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 
 ### Added
 
+- `PropertyAppClients` (from `bivrotha_property_app_clients`): a property's native apps (`appClients`) and what a public-key call with no Origin must prove (`appWriteMode`: `open`, `visitor_token`, `attested`).
+
+### Added
+
 - `Org` (from `bivrotha_org`): the org's notice contacts by category (`technicalContacts`, `billingContacts`, `securityContacts`, `privacyContacts`).
 - `LookalikeConfig` and `LookalikeSeed` (from `bivrotha_lookalike_config` / `bivrotha_lookalike_seed`).
 - Provider generated from the Terraform provider with pulumi-terraform-bridge; npm, PyPI, NuGet and Go packages.
