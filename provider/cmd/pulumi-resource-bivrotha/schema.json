@@ -883,9 +883,21 @@
                     "description": "Connector settings. The API only exposes per-key SHA-256 digests, so drift is detected by digest.",
                     "secret": true
                 },
+                "degradedRate": {
+                    "type": "number",
+                    "description": "Share of the last hour's delivery attempts that failed from which the health is `degraded` (above 0, at most 1). Unset: 0.05 for a new destination."
+                },
                 "enabled": {
                     "type": "boolean",
                     "description": "Whether delivery is on."
+                },
+                "failingAfter": {
+                    "type": "integer",
+                    "description": "Failed batches in a row after which the destination's health is `failing` (1 to 10000). Unset: 20 for a new destination; an existing one keeps its current value."
+                },
+                "health": {
+                    "type": "string",
+                    "description": "Health the delivery worker keeps: `ok`, `degraded`, `failing`, `needs_reauth` or `paused`. Read only; POST /destinations/{id}/resume (resume_destination in MCP, `bivrotha destinations resume`) resumes a paused one, and so does replacing its config."
                 },
                 "maxAgeHours": {
                     "type": "integer",
@@ -898,15 +910,23 @@
                 "name": {
                     "type": "string",
                     "description": "Display name."
+                },
+                "pauseAfter": {
+                    "type": "integer",
+                    "description": "Failed batches in a row after which the destination is paused and holds its events for up to 72 hours (0 never pauses; at least failing_after). Unset: 200 for a new destination. Warehouse and streaming destinations never pause."
                 }
             },
             "required": [
                 "catalogId",
                 "config",
+                "degradedRate",
                 "enabled",
+                "failingAfter",
+                "health",
                 "maxAgeHours",
                 "maxAttempts",
-                "name"
+                "name",
+                "pauseAfter"
             ],
             "inputProperties": {
                 "catalogId": {
@@ -921,9 +941,17 @@
                     "description": "Connector settings. The API only exposes per-key SHA-256 digests, so drift is detected by digest.",
                     "secret": true
                 },
+                "degradedRate": {
+                    "type": "number",
+                    "description": "Share of the last hour's delivery attempts that failed from which the health is `degraded` (above 0, at most 1). Unset: 0.05 for a new destination."
+                },
                 "enabled": {
                     "type": "boolean",
                     "description": "Whether delivery is on."
+                },
+                "failingAfter": {
+                    "type": "integer",
+                    "description": "Failed batches in a row after which the destination's health is `failing` (1 to 10000). Unset: 20 for a new destination; an existing one keeps its current value."
                 },
                 "maxAgeHours": {
                     "type": "integer",
@@ -936,6 +964,10 @@
                 "name": {
                     "type": "string",
                     "description": "Display name."
+                },
+                "pauseAfter": {
+                    "type": "integer",
+                    "description": "Failed batches in a row after which the destination is paused and holds its events for up to 72 hours (0 never pauses; at least failing_after). Unset: 200 for a new destination. Warehouse and streaming destinations never pause."
                 }
             },
             "requiredInputs": [
@@ -957,9 +989,17 @@
                         "description": "Connector settings. The API only exposes per-key SHA-256 digests, so drift is detected by digest.",
                         "secret": true
                     },
+                    "degradedRate": {
+                        "type": "number",
+                        "description": "Share of the last hour's delivery attempts that failed from which the health is `degraded` (above 0, at most 1). Unset: 0.05 for a new destination."
+                    },
                     "enabled": {
                         "type": "boolean",
                         "description": "Whether delivery is on."
+                    },
+                    "failingAfter": {
+                        "type": "integer",
+                        "description": "Failed batches in a row after which the destination's health is `failing` (1 to 10000). Unset: 20 for a new destination; an existing one keeps its current value."
                     },
                     "maxAgeHours": {
                         "type": "integer",
@@ -972,6 +1012,10 @@
                     "name": {
                         "type": "string",
                         "description": "Display name."
+                    },
+                    "pauseAfter": {
+                        "type": "integer",
+                        "description": "Failed batches in a row after which the destination is paused and holds its events for up to 72 hours (0 never pauses; at least failing_after). Unset: 200 for a new destination. Warehouse and streaming destinations never pause."
                     }
                 },
                 "type": "object"
