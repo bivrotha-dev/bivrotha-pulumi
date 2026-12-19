@@ -2109,6 +2109,10 @@
                     "type": "boolean",
                     "description": "Test mode: every call to this property, its public key included, is a test call. The edge validates and answers as usual but keeps test events out of profiles, audiences, destinations, billing and the network. See /docs/guides/test-mode."
                 },
+                "timezone": {
+                    "type": "string",
+                    "description": "IANA time zone (for example America/Los_Angeles) that defines the property's day: daily event budgets reset at its local midnight and analytics days start there. Billing months and quotas stay UTC."
+                },
                 "trustedProxies": {
                     "type": "array",
                     "items": {
@@ -2125,6 +2129,7 @@
                 "publicKey",
                 "sharingMode",
                 "testMode",
+                "timezone",
                 "trustedProxies"
             ],
             "inputProperties": {
@@ -2143,6 +2148,10 @@
                 "testMode": {
                     "type": "boolean",
                     "description": "Test mode: every call to this property, its public key included, is a test call. The edge validates and answers as usual but keeps test events out of profiles, audiences, destinations, billing and the network. See /docs/guides/test-mode."
+                },
+                "timezone": {
+                    "type": "string",
+                    "description": "IANA time zone (for example America/Los_Angeles) that defines the property's day: daily event budgets reset at its local midnight and analytics days start there. Billing months and quotas stay UTC."
                 },
                 "trustedProxies": {
                     "type": "array",
@@ -2189,6 +2198,10 @@
                     "testMode": {
                         "type": "boolean",
                         "description": "Test mode: every call to this property, its public key included, is a test call. The edge validates and answers as usual but keeps test events out of profiles, audiences, destinations, billing and the network. See /docs/guides/test-mode."
+                    },
+                    "timezone": {
+                        "type": "string",
+                        "description": "IANA time zone (for example America/Los_Angeles) that defines the property's day: daily event budgets reset at its local midnight and analytics days start there. Billing months and quotas stay UTC."
                     },
                     "trustedProxies": {
                         "type": "array",
@@ -3189,6 +3202,9 @@
                     },
                     "sharingMode": {
                         "type": "string"
+                    },
+                    "timezone": {
+                        "type": "string"
                     }
                 },
                 "required": [
@@ -3199,7 +3215,8 @@
                     "nicheNode",
                     "orgId",
                     "publicKey",
-                    "sharingMode"
+                    "sharingMode",
+                    "timezone"
                 ],
                 "type": "object"
             }
