@@ -1,6 +1,12 @@
 # Bivrotha Pulumi provider
 
-Manage Bivrotha as code with Pulumi. The package is generated from the Terraform provider with pulumi-terraform-bridge, so the two cover the same resources.
+Manage Bivrotha as code with Pulumi. The package is generated from the Terraform provider with pulumi-terraform-bridge, so the two cover the same resources. Which `bivrotha apply` YAML kind each resource matches is in [config coverage](https://bivrotha.com/docs/reference/config-coverage).
+
+<!-- facts:terraform-coverage:pulumi:start -->
+Resources (31): `bivrotha.AspectOverride`, `bivrotha.Audience`, `bivrotha.Catalog`, `bivrotha.CatalogFeed`, `bivrotha.ComputedTrait`, `bivrotha.ConnectorSource`, `bivrotha.ConsentSettings`, `bivrotha.Destination`, `bivrotha.EventPolicy`, `bivrotha.Experiment`, `bivrotha.Flag`, `bivrotha.Handoff`, `bivrotha.IdentityRules`, `bivrotha.Journey`, `bivrotha.LookalikeConfig`, `bivrotha.LookalikeSeed`, `bivrotha.Member`, `bivrotha.MemberPolicy`, `bivrotha.Prediction`, `bivrotha.PreferenceCentre`, `bivrotha.PreferenceDefinition`, `bivrotha.Property`, `bivrotha.RecommendationSlot`, `bivrotha.Schema`, `bivrotha.SchemaSettings`, `bivrotha.SdkConfig`, `bivrotha.Source`, `bivrotha.Transformation`, `bivrotha.WarehouseConnection`, `bivrotha.WarehouseExport`, `bivrotha.WarehouseModel`.
+
+Functions (11): `bivrotha.getAudiences`, `bivrotha.getCatalogs`, `bivrotha.getComputedTraits`, `bivrotha.getConsentPurposes`, `bivrotha.getDestinations`, `bivrotha.getProperties`, `bivrotha.getProperty`, `bivrotha.getRecommendationSlots`, `bivrotha.getSchema`, `bivrotha.getSources`, `bivrotha.getWarehouseConnections`.
+<!-- facts:terraform-coverage:pulumi:end -->
 
 This repository is a read-only mirror of the package in the Bivrotha monorepo. Open issues here; changes land upstream and sync automatically.
 
