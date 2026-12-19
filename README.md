@@ -24,7 +24,7 @@ const flag = new bivrotha.Flag("checkout", {
 new bivrotha.LookalikeConfig("lookalikes", { k: 200, horizonDays: 30, networkOptIn: false });
 new bivrotha.LookalikeSeed("vips", { name: "vips", source: "segment", ref: "<audience id>" });
 
-// aspect overrides (docs/aspects.md): unset fields keep the standard value
+// aspect overrides (docs/concepts/aspects.md): unset fields keep the standard value
 new bivrotha.AspectOverride("age-band", { key: "demographics.age_band", label: "Age group" });
 ```
 
