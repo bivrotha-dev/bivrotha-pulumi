@@ -136,7 +136,18 @@
                 }
             },
             "bivrotha_transformation": {
-                "current": "bivrotha:index/transformation:Transformation"
+                "current": "bivrotha:index/transformation:Transformation",
+                "fields": {
+                    "connectors": {
+                        "maxItemsOne": false
+                    },
+                    "property_ids": {
+                        "maxItemsOne": false
+                    },
+                    "sources": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "bivrotha_warehouse_connection": {
                 "current": "bivrotha:index/warehouseConnection:WarehouseConnection"

@@ -2459,6 +2459,13 @@
         },
         "bivrotha:index/transformation:Transformation": {
             "properties": {
+                "connectors": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Connector catalog ids it applies to; empty = every connector."
+                },
                 "eventName": {
                     "type": "string",
                     "description": "Event it applies to, `*` for all."
@@ -2471,9 +2478,27 @@
                     "type": "string",
                     "description": "Unique name."
                 },
+                "order": {
+                    "type": "integer",
+                    "description": "Place in the chain: ascending, ties by name (0 to 10000)."
+                },
+                "propertyIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Property ids it applies to; empty = every property."
+                },
                 "source": {
                     "type": "string",
                     "description": "JavaScript source (kind = js)."
+                },
+                "sources": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Source keys it applies to; empty = every source."
                 },
                 "spec": {
                     "type": "string",
@@ -2485,14 +2510,25 @@
                 }
             },
             "required": [
+                "connectors",
                 "eventName",
                 "kind",
                 "name",
+                "order",
+                "propertyIds",
                 "source",
+                "sources",
                 "spec",
                 "version"
             ],
             "inputProperties": {
+                "connectors": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Connector catalog ids it applies to; empty = every connector."
+                },
                 "eventName": {
                     "type": "string",
                     "description": "Event it applies to, `*` for all."
@@ -2505,9 +2541,27 @@
                     "type": "string",
                     "description": "Unique name."
                 },
+                "order": {
+                    "type": "integer",
+                    "description": "Place in the chain: ascending, ties by name (0 to 10000)."
+                },
+                "propertyIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Property ids it applies to; empty = every property."
+                },
                 "source": {
                     "type": "string",
                     "description": "JavaScript source (kind = js)."
+                },
+                "sources": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Source keys it applies to; empty = every source."
                 },
                 "spec": {
                     "type": "string",
@@ -2520,6 +2574,13 @@
             "stateInputs": {
                 "description": "Input properties used for looking up and filtering Transformation resources.\n",
                 "properties": {
+                    "connectors": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Connector catalog ids it applies to; empty = every connector."
+                    },
                     "eventName": {
                         "type": "string",
                         "description": "Event it applies to, `*` for all."
@@ -2532,9 +2593,27 @@
                         "type": "string",
                         "description": "Unique name."
                     },
+                    "order": {
+                        "type": "integer",
+                        "description": "Place in the chain: ascending, ties by name (0 to 10000)."
+                    },
+                    "propertyIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Property ids it applies to; empty = every property."
+                    },
                     "source": {
                         "type": "string",
                         "description": "JavaScript source (kind = js)."
+                    },
+                    "sources": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Source keys it applies to; empty = every source."
                     },
                     "spec": {
                         "type": "string",
