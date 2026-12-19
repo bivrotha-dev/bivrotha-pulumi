@@ -1265,6 +1265,10 @@
                     "type": "number",
                     "description": "Percent of the audience in the rollout."
                 },
+                "rolloutPlan": {
+                    "type": "string",
+                    "description": "JSON list of {pct, hold_secs} (use jsonencode): a staged rollout of at most 10 steps with a strictly rising pct. An enabled flag serves the first step and moves to the next once the hold has passed and no guardrail is breached; the last step needs no hold."
+                },
                 "variants": {
                     "type": "string",
                     "description": "JSON list of {key, weight} (use jsonencode)."
@@ -1278,6 +1282,7 @@
                 "key",
                 "propertyId",
                 "rolloutPct",
+                "rolloutPlan",
                 "variants"
             ],
             "inputProperties": {
@@ -1312,6 +1317,10 @@
                 "rolloutPct": {
                     "type": "number",
                     "description": "Percent of the audience in the rollout."
+                },
+                "rolloutPlan": {
+                    "type": "string",
+                    "description": "JSON list of {pct, hold_secs} (use jsonencode): a staged rollout of at most 10 steps with a strictly rising pct. An enabled flag serves the first step and moves to the next once the hold has passed and no guardrail is breached; the last step needs no hold."
                 },
                 "variants": {
                     "type": "string",
@@ -1358,6 +1367,10 @@
                     "rolloutPct": {
                         "type": "number",
                         "description": "Percent of the audience in the rollout."
+                    },
+                    "rolloutPlan": {
+                        "type": "string",
+                        "description": "JSON list of {pct, hold_secs} (use jsonencode): a staged rollout of at most 10 steps with a strictly rising pct. An enabled flag serves the first step and moves to the next once the hold has passed and no guardrail is breached; the last step needs no hold."
                     },
                     "variants": {
                         "type": "string",
