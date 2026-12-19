@@ -812,6 +812,14 @@
                     "type": "boolean",
                     "description": "Whether delivery is on."
                 },
+                "maxAgeHours": {
+                    "type": "integer",
+                    "description": "Hours a delivery is retried after it was queued (1 to 168)."
+                },
+                "maxAttempts": {
+                    "type": "integer",
+                    "description": "Failed attempts before a delivery is dead-lettered (1 to 64). Waits grow from 10 s to 1 h, so the default spans about 24 h."
+                },
                 "name": {
                     "type": "string",
                     "description": "Display name."
@@ -821,6 +829,8 @@
                 "catalogId",
                 "config",
                 "enabled",
+                "maxAgeHours",
+                "maxAttempts",
                 "name"
             ],
             "inputProperties": {
@@ -839,6 +849,14 @@
                 "enabled": {
                     "type": "boolean",
                     "description": "Whether delivery is on."
+                },
+                "maxAgeHours": {
+                    "type": "integer",
+                    "description": "Hours a delivery is retried after it was queued (1 to 168)."
+                },
+                "maxAttempts": {
+                    "type": "integer",
+                    "description": "Failed attempts before a delivery is dead-lettered (1 to 64). Waits grow from 10 s to 1 h, so the default spans about 24 h."
                 },
                 "name": {
                     "type": "string",
@@ -867,6 +885,14 @@
                     "enabled": {
                         "type": "boolean",
                         "description": "Whether delivery is on."
+                    },
+                    "maxAgeHours": {
+                        "type": "integer",
+                        "description": "Hours a delivery is retried after it was queued (1 to 168)."
+                    },
+                    "maxAttempts": {
+                        "type": "integer",
+                        "description": "Failed attempts before a delivery is dead-lettered (1 to 64). Waits grow from 10 s to 1 h, so the default spans about 24 h."
                     },
                     "name": {
                         "type": "string",
