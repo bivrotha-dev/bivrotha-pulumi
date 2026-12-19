@@ -1314,7 +1314,7 @@
             "properties": {
                 "limits": {
                     "type": "string",
-                    "description": "Per-method link limits as a JSON object."
+                    "description": "Per-method link limits as a JSON object (keys: network_handoff, contact_token, account_id, property_id), plus account_id_per_property_id (1 to 20): how many different accounts one anonymous id may be seen with before it is treated as a shared device."
                 },
                 "priorities": {
                     "type": "array",
@@ -1331,7 +1331,7 @@
             "inputProperties": {
                 "limits": {
                     "type": "string",
-                    "description": "Per-method link limits as a JSON object."
+                    "description": "Per-method link limits as a JSON object (keys: network_handoff, contact_token, account_id, property_id), plus account_id_per_property_id (1 to 20): how many different accounts one anonymous id may be seen with before it is treated as a shared device."
                 },
                 "priorities": {
                     "type": "array",
@@ -1349,7 +1349,7 @@
                 "properties": {
                     "limits": {
                         "type": "string",
-                        "description": "Per-method link limits as a JSON object."
+                        "description": "Per-method link limits as a JSON object (keys: network_handoff, contact_token, account_id, property_id), plus account_id_per_property_id (1 to 20): how many different accounts one anonymous id may be seen with before it is treated as a shared device."
                     },
                     "priorities": {
                         "type": "array",
