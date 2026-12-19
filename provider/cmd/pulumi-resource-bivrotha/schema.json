@@ -880,7 +880,7 @@
             "properties": {
                 "piiMode": {
                     "type": "string",
-                    "description": "off, flag, redact or block."
+                    "description": "off, flag, redact or block. New properties start on redact."
                 },
                 "propertyId": {
                     "type": "string",
@@ -907,7 +907,7 @@
             "inputProperties": {
                 "piiMode": {
                     "type": "string",
-                    "description": "off, flag, redact or block."
+                    "description": "off, flag, redact or block. New properties start on redact."
                 },
                 "propertyId": {
                     "type": "string",
@@ -934,7 +934,7 @@
                 "properties": {
                     "piiMode": {
                         "type": "string",
-                        "description": "off, flag, redact or block."
+                        "description": "off, flag, redact or block. New properties start on redact."
                     },
                     "propertyId": {
                         "type": "string",
