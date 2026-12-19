@@ -1,0 +1,52 @@
+name: ci
+on:
+  push: { branches: [main], tags: ["v*"] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: go.mod }
+      - uses: pulumi/actions@v6
+      # Branch builds have no tag; tfgen needs a semver.
+      - run: v=${GITHUB_REF_NAME#v}; [ "$GITHUB_REF_TYPE" = tag ] || v=0.0.1-dev; make tfgen provider VERSION=$v
+      - run: go vet ./...
+      - uses: actions/upload-artifact@v4
+        with: { name: schema, path: provider/cmd/pulumi-resource-bivrotha/schema.json }
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions: { contents: write, id-token: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: go.mod }
+      - uses: pulumi/actions@v6
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, registry-url: "https://registry.npmjs.org" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: make build_sdks VERSION=${GITHUB_REF_NAME#v}
+      - name: plugin binaries
+        run: |
+          v=${GITHUB_REF_NAME#v}
+          for os in linux darwin windows; do for arch in amd64 arm64; do
+            GOOS=$os GOARCH=$arch go build -ldflags "-X github.com/bivrotha-dev/bivrotha-pulumi/provider.Version=$v" \
+              -o "dist/$os-$arch/pulumi-resource-bivrotha" ./provider/cmd/pulumi-resource-bivrotha
+            tar -C "dist/$os-$arch" -czf "pulumi-resource-bivrotha-v$v-$os-$arch.tar.gz" .
+          done; done
+          gh release create "$GITHUB_REF_NAME" pulumi-resource-bivrotha-*.tar.gz --generate-notes
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - if: vars.PUBLISH_NPM == 'true'
+        run: cd sdk/nodejs && npm install && npm run build && cd bin && npm publish --provenance --access public
+        env: { NODE_AUTH_TOKEN: "${{ secrets.NPM_TOKEN }}" }
+      - if: vars.PUBLISH_PYPI == 'true'
+        run: cd sdk/python && pip install build twine && python -m build && twine upload dist/*
+        env: { TWINE_USERNAME: __token__, TWINE_PASSWORD: "${{ secrets.PYPI_API_TOKEN }}" }
+      - if: vars.PUBLISH_NUGET == 'true'
+        run: cd sdk/dotnet && dotnet pack -c Release -o out && dotnet nuget push out/*.nupkg -k "$NUGET_API_KEY" -s https://api.nuget.org/v3/index.json
+        env: { NUGET_API_KEY: "${{ secrets.NUGET_API_KEY }}" }
