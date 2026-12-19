@@ -2409,6 +2409,13 @@
                 "sensitive": {
                     "type": "string",
                     "description": "Attribute \u003e purposes allowed to keep it (an empty list drops it for every purpose); use jsonencode."
+                },
+                "uniqueBy": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Natural-key dedupe: up to 5 attributes (required scalar fields of the event's schema) whose values make one fact; the edge turns them into a dedupe key and a second event with the same key is a duplicate of the first."
                 }
             },
             "required": [
@@ -2427,6 +2434,13 @@
                 "sensitive": {
                     "type": "string",
                     "description": "Attribute \u003e purposes allowed to keep it (an empty list drops it for every purpose); use jsonencode."
+                },
+                "uniqueBy": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Natural-key dedupe: up to 5 attributes (required scalar fields of the event's schema) whose values make one fact; the edge turns them into a dedupe key and a second event with the same key is a duplicate of the first."
                 }
             },
             "requiredInputs": [
@@ -2446,6 +2460,13 @@
                     "sensitive": {
                         "type": "string",
                         "description": "Attribute \u003e purposes allowed to keep it (an empty list drops it for every purpose); use jsonencode."
+                    },
+                    "uniqueBy": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Natural-key dedupe: up to 5 attributes (required scalar fields of the event's schema) whose values make one fact; the edge turns them into a dedupe key and a second event with the same key is a duplicate of the first."
                     }
                 },
                 "type": "object"
