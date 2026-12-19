@@ -1321,7 +1321,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "Methods in priority order: network_handoff, contact_token, account_id, property_id."
+                    "description": "Methods in priority order: network_handoff, contact_token, tenant_contact (same email or phone inside this organization; off until listed), account_id, external_id, property_id."
                 }
             },
             "required": [
@@ -1338,7 +1338,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "Methods in priority order: network_handoff, contact_token, account_id, property_id."
+                    "description": "Methods in priority order: network_handoff, contact_token, tenant_contact (same email or phone inside this organization; off until listed), account_id, external_id, property_id."
                 }
             },
             "requiredInputs": [
@@ -1356,7 +1356,7 @@
                         "items": {
                             "type": "string"
                         },
-                        "description": "Methods in priority order: network_handoff, contact_token, account_id, property_id."
+                        "description": "Methods in priority order: network_handoff, contact_token, tenant_contact (same email or phone inside this organization; off until listed), account_id, external_id, property_id."
                     }
                 },
                 "type": "object"
