@@ -12,6 +12,7 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 
 ### Added
 
+- `Org` (from `bivrotha_org`): `supportAccess` (`allowed`, `on_approval` or `never`, default `on_approval`): whether Bivrotha staff may ask for time-boxed access to the org.
 - `Org` (from `bivrotha_org`): the org's notice contacts by category (`technicalContacts`, `billingContacts`, `securityContacts`, `privacyContacts`).
 - `LookalikeConfig` and `LookalikeSeed` (from `bivrotha_lookalike_config` / `bivrotha_lookalike_seed`).
 - Provider generated from the Terraform provider with pulumi-terraform-bridge; npm, PyPI, NuGet and Go packages.
