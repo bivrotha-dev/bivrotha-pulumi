@@ -112,6 +112,17 @@
                     }
                 }
             },
+            "bivrotha_profile_panel": {
+                "current": "bivrotha:index/profilePanel:ProfilePanel",
+                "fields": {
+                    "include": {
+                        "maxItemsOne": false
+                    },
+                    "traits": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "bivrotha_property": {
                 "current": "bivrotha:index/property:Property",
                 "fields": {
@@ -238,6 +249,7 @@
             "bivrotha_prediction": {},
             "bivrotha_preference_centre": {},
             "bivrotha_preference_definition": {},
+            "bivrotha_profile_panel": {},
             "bivrotha_property": {},
             "bivrotha_recommendation_slot": {},
             "bivrotha_schema": {},
