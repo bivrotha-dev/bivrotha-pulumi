@@ -8,7 +8,7 @@ Resources (32): `bivrotha.AspectOverride`, `bivrotha.Audience`, `bivrotha.Catalo
 Functions (11): `bivrotha.getAudiences`, `bivrotha.getCatalogs`, `bivrotha.getComputedTraits`, `bivrotha.getConsentPurposes`, `bivrotha.getDestinations`, `bivrotha.getProperties`, `bivrotha.getProperty`, `bivrotha.getRecommendationSlots`, `bivrotha.getSchema`, `bivrotha.getSources`, `bivrotha.getWarehouseConnections`.
 <!-- facts:terraform-coverage:pulumi:end -->
 
-This repository is a read-only mirror of the package in the Bivrotha monorepo. Open issues here; changes land upstream and sync automatically.
+This repository is a read-only mirror of the package in the Bivrotha monorepo. Open issues [here](https://github.com/bivrotha-dev/bivrotha-pulumi/issues/new?template=sdk.yml); changes land upstream and sync automatically.
 
 ```ts
 import * as bivrotha from "@bivrotha/pulumi";
@@ -40,4 +40,4 @@ make provider     # bin/pulumi-resource-bivrotha
 make build_sdks   # sdk/{nodejs,python,go,dotnet}
 ```
 
-CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs these on every push. Tags `v*` publish the plugin binaries to GitHub releases and, when the repository variables are set, the language SDKs to npm (`NPM_TOKEN`), PyPI (`PYPI_API_TOKEN`) and NuGet (`NUGET_API_KEY`).
+CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs these on every push. Tags `v*` publish the plugin binaries to GitHub releases and, when the repository variables are set, the language SDKs to npm, PyPI and NuGet.
