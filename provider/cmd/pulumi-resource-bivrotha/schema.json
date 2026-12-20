@@ -2717,7 +2717,11 @@
                 },
                 "variantStrategies": {
                     "type": "string",
-                    "description": "Variant key \u003e strategy, as JSON."
+                    "description": "Deprecated: use variants. Variant key \u003e strategy, as JSON. The server reads it as variants.\u003ckey\u003e.strategy and still returns it for every variant that has a strategy of its own."
+                },
+                "variants": {
+                    "type": "string",
+                    "description": "Per flag variant, as JSON (use jsonencode): what that arm changes in the slot, for example {treatment = {strategy = \"similar\", limit = 4, rules = {boost = []}}, holdout = {strategy = \"none\"}}. Fields are strategy, filters, rules, preferences, weights and limit; filters and rules replace key by key. Strategy none shows nothing (a holdout)."
                 }
             },
             "required": [
@@ -2727,7 +2731,8 @@
                 "name",
                 "rules",
                 "strategy",
-                "variantStrategies"
+                "variantStrategies",
+                "variants"
             ],
             "inputProperties": {
                 "catalog": {
@@ -2760,7 +2765,11 @@
                 },
                 "variantStrategies": {
                     "type": "string",
-                    "description": "Variant key \u003e strategy, as JSON."
+                    "description": "Deprecated: use variants. Variant key \u003e strategy, as JSON. The server reads it as variants.\u003ckey\u003e.strategy and still returns it for every variant that has a strategy of its own."
+                },
+                "variants": {
+                    "type": "string",
+                    "description": "Per flag variant, as JSON (use jsonencode): what that arm changes in the slot, for example {treatment = {strategy = \"similar\", limit = 4, rules = {boost = []}}, holdout = {strategy = \"none\"}}. Fields are strategy, filters, rules, preferences, weights and limit; filters and rules replace key by key. Strategy none shows nothing (a holdout)."
                 }
             },
             "requiredInputs": [
@@ -2799,7 +2808,11 @@
                     },
                     "variantStrategies": {
                         "type": "string",
-                        "description": "Variant key \u003e strategy, as JSON."
+                        "description": "Deprecated: use variants. Variant key \u003e strategy, as JSON. The server reads it as variants.\u003ckey\u003e.strategy and still returns it for every variant that has a strategy of its own."
+                    },
+                    "variants": {
+                        "type": "string",
+                        "description": "Per flag variant, as JSON (use jsonencode): what that arm changes in the slot, for example {treatment = {strategy = \"similar\", limit = 4, rules = {boost = []}}, holdout = {strategy = \"none\"}}. Fields are strategy, filters, rules, preferences, weights and limit; filters and rules replace key by key. Strategy none shows nothing (a holdout)."
                     }
                 },
                 "type": "object"
