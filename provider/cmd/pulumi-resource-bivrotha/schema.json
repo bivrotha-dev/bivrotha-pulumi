@@ -3172,6 +3172,10 @@
                     "type": "string",
                     "description": "Public key."
                 },
+                "secondaryNicheNode": {
+                    "type": "string",
+                    "description": "A second taxonomy node for a property that spans two niches; network block lists match a property by either niche."
+                },
                 "sharingMode": {
                     "type": "string",
                     "description": "private (nothing leaves the org), network (consenting visitors' interests cross) or collab (network plus approved clean rooms). See /docs/network."
@@ -3215,6 +3219,10 @@
                 "nicheNode": {
                     "type": "string",
                     "description": "Taxonomy node id (GET /api/v1/network/taxonomy), e.g. commerce.fashion."
+                },
+                "secondaryNicheNode": {
+                    "type": "string",
+                    "description": "A second taxonomy node for a property that spans two niches; network block lists match a property by either niche."
                 },
                 "sharingMode": {
                     "type": "string",
@@ -3269,6 +3277,10 @@
                     "publicKey": {
                         "type": "string",
                         "description": "Public key."
+                    },
+                    "secondaryNicheNode": {
+                        "type": "string",
+                        "description": "A second taxonomy node for a property that spans two niches; network block lists match a property by either niche."
                     },
                     "sharingMode": {
                         "type": "string",
@@ -4721,6 +4733,9 @@
                     "publicKey": {
                         "type": "string"
                     },
+                    "secondaryNicheNode": {
+                        "type": "string"
+                    },
                     "sharingMode": {
                         "type": "string"
                     },
@@ -4736,6 +4751,7 @@
                     "nicheNode",
                     "orgId",
                     "publicKey",
+                    "secondaryNicheNode",
                     "sharingMode",
                     "timezone"
                 ],
