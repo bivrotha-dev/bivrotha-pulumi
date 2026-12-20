@@ -823,7 +823,14 @@
                 },
                 "inbound": {
                     "type": "string",
-                    "description": "Rules as JSON (use jsonencode): `\u003cobject\u003e.\u003cverb\u003e` to {event, identify?, traits?, interests?}, at most 200. A rule that is not listed is removed from the source."
+                    "description": "Rules as JSON (use jsonencode): `\u003cobject\u003e.\u003cverb\u003e` to {event, identify?, traits?, interests?, preferences?}, at most 200. A rule that is not listed is removed from the source."
+                },
+                "reads": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Support chat integrations only: [\"panel\"] lets the source read a person's panel with its own secret (GET /v1/connectors/{entry}/panel); an empty list turns the read off."
                 },
                 "sourceKey": {
                     "type": "string",
@@ -850,7 +857,14 @@
                 },
                 "inbound": {
                     "type": "string",
-                    "description": "Rules as JSON (use jsonencode): `\u003cobject\u003e.\u003cverb\u003e` to {event, identify?, traits?, interests?}, at most 200. A rule that is not listed is removed from the source."
+                    "description": "Rules as JSON (use jsonencode): `\u003cobject\u003e.\u003cverb\u003e` to {event, identify?, traits?, interests?, preferences?}, at most 200. A rule that is not listed is removed from the source."
+                },
+                "reads": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Support chat integrations only: [\"panel\"] lets the source read a person's panel with its own secret (GET /v1/connectors/{entry}/panel); an empty list turns the read off."
                 },
                 "sourceKey": {
                     "type": "string",
@@ -878,7 +892,14 @@
                     },
                     "inbound": {
                         "type": "string",
-                        "description": "Rules as JSON (use jsonencode): `\u003cobject\u003e.\u003cverb\u003e` to {event, identify?, traits?, interests?}, at most 200. A rule that is not listed is removed from the source."
+                        "description": "Rules as JSON (use jsonencode): `\u003cobject\u003e.\u003cverb\u003e` to {event, identify?, traits?, interests?, preferences?}, at most 200. A rule that is not listed is removed from the source."
+                    },
+                    "reads": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Support chat integrations only: [\"panel\"] lets the source read a person's panel with its own secret (GET /v1/connectors/{entry}/panel); an empty list turns the read off."
                     },
                     "sourceKey": {
                         "type": "string",
