@@ -3230,7 +3230,7 @@
                 },
                 "rules": {
                     "type": "string",
-                    "description": "Merchandising rules as JSON."
+                    "description": "Merchandising rules as JSON: pin, boost, bury, diversity, affinity, statedPreference, networkInterests. A boost or bury entry takes one matcher: value, values, range (gte, gt, lte, lt) or decay; networkInterests false keeps the network out of the ranking."
                 },
                 "strategy": {
                     "type": "string",
@@ -3282,7 +3282,7 @@
                 },
                 "rules": {
                     "type": "string",
-                    "description": "Merchandising rules as JSON."
+                    "description": "Merchandising rules as JSON: pin, boost, bury, diversity, affinity, statedPreference, networkInterests. A boost or bury entry takes one matcher: value, values, range (gte, gt, lte, lt) or decay; networkInterests false keeps the network out of the ranking."
                 },
                 "strategy": {
                     "type": "string",
@@ -3329,7 +3329,7 @@
                     },
                     "rules": {
                         "type": "string",
-                        "description": "Merchandising rules as JSON."
+                        "description": "Merchandising rules as JSON: pin, boost, bury, diversity, affinity, statedPreference, networkInterests. A boost or bury entry takes one matcher: value, values, range (gte, gt, lte, lt) or decay; networkInterests false keeps the network out of the ranking."
                     },
                     "strategy": {
                         "type": "string",
