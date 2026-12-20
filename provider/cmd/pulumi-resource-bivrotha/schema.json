@@ -4243,7 +4243,7 @@
                 },
                 "mapping": {
                     "type": "string",
-                    "description": "Column mapping (subjectColumn, purposes...) as JSON."
+                    "description": "Column mapping as JSON: subjectColumn, timeColumn, purposes and `target` (events by default; traits, preferences, consent, audience_members, groups, external_ids, refunds or catalog), each target with its own columns."
                 },
                 "name": {
                     "type": "string",
@@ -4297,7 +4297,7 @@
                 },
                 "mapping": {
                     "type": "string",
-                    "description": "Column mapping (subjectColumn, purposes...) as JSON."
+                    "description": "Column mapping as JSON: subjectColumn, timeColumn, purposes and `target` (events by default; traits, preferences, consent, audience_members, groups, external_ids, refunds or catalog), each target with its own columns."
                 },
                 "name": {
                     "type": "string",
@@ -4351,7 +4351,7 @@
                     },
                     "mapping": {
                         "type": "string",
-                        "description": "Column mapping (subjectColumn, purposes...) as JSON."
+                        "description": "Column mapping as JSON: subjectColumn, timeColumn, purposes and `target` (events by default; traits, preferences, consent, audience_members, groups, external_ids, refunds or catalog), each target with its own columns."
                     },
                     "name": {
                         "type": "string",
