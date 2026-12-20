@@ -12,6 +12,10 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 
 ### Added
 
+- `ConnectorInbound` (from `bivrotha_connector_inbound`): the inbound mapping of a signed-envelope source. The schema is regenerated with `make tfgen`.
+
+### Added
+
 - `PropertyAppClients` (from `bivrotha_property_app_clients`): a property's native apps (`appClients`) and what a public-key call with no Origin must prove (`appWriteMode`: `open`, `visitor_token`, `attested`).
 
 ### Added

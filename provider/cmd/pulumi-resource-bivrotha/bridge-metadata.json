@@ -21,6 +21,9 @@
             "bivrotha_computed_trait": {
                 "current": "bivrotha:index/computedTrait:ComputedTrait"
             },
+            "bivrotha_connector_inbound": {
+                "current": "bivrotha:index/connectorInbound:ConnectorInbound"
+            },
             "bivrotha_connector_source": {
                 "current": "bivrotha:index/connectorSource:ConnectorSource",
                 "fields": {
@@ -262,6 +265,7 @@
             "bivrotha_catalog": {},
             "bivrotha_catalog_feed": {},
             "bivrotha_computed_trait": {},
+            "bivrotha_connector_inbound": {},
             "bivrotha_connector_source": {},
             "bivrotha_consent_region_group": {},
             "bivrotha_consent_settings": {},
