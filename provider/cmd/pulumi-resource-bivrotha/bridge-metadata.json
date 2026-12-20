@@ -32,6 +32,9 @@
             "bivrotha_catalog_feed": {
                 "current": "bivrotha:index/catalogFeed:CatalogFeed"
             },
+            "bivrotha_catalog_triggers": {
+                "current": "bivrotha:index/catalogTriggers:CatalogTriggers"
+            },
             "bivrotha_computed_trait": {
                 "current": "bivrotha:index/computedTrait:ComputedTrait"
             },
@@ -319,6 +322,7 @@
             "bivrotha_audience": {},
             "bivrotha_catalog": {},
             "bivrotha_catalog_feed": {},
+            "bivrotha_catalog_triggers": {},
             "bivrotha_computed_trait": {},
             "bivrotha_connector_inbound": {},
             "bivrotha_connector_source": {},
