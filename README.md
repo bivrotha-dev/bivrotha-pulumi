@@ -8,7 +8,7 @@ Resources (46): `bivrotha.AlertChannel`, `bivrotha.ApiKey`, `bivrotha.AspectOver
 Functions (12): `bivrotha.getAudiences`, `bivrotha.getCatalogOwners`, `bivrotha.getCatalogs`, `bivrotha.getComputedTraits`, `bivrotha.getConsentPurposes`, `bivrotha.getDestinations`, `bivrotha.getProperties`, `bivrotha.getProperty`, `bivrotha.getRecommendationSlots`, `bivrotha.getSchema`, `bivrotha.getSources`, `bivrotha.getWarehouseConnections`.
 <!-- facts:terraform-coverage:pulumi:end -->
 
-A journey definition takes a send step's `recommend` block and `sendAt`/`send_at` at the neighbours' hour (`{lookalike = "best_send_hour", fallback_hour = 9}`) as it does in Terraform; the [`bivrotha_journey` digest example](../terraform/examples/resources/bivrotha_journey/digest.tf) is the same definition passed to `bivrotha.Journey` as `JSON.stringify({...})`.
+A journey definition takes a send step's `recommend` block and `sendAt`/`send_at` at the neighbours' hour (`{lookalike = "best_send_hour", fallback_hour = 9}`) as it does in Terraform; the `bivrotha_journey` digest example (`examples/resources/bivrotha_journey/digest.tf` in the Terraform provider) is the same definition passed to `bivrotha.Journey` as `JSON.stringify({...})`.
 
 This repository is a read-only mirror of the package in the Bivrotha monorepo. Open issues [here](https://github.com/bivrotha-dev/bivrotha-pulumi/issues/new?template=sdk.yml); changes land upstream and sync automatically.
 
