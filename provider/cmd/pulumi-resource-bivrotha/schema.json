@@ -898,6 +898,10 @@
                 "name": {
                     "type": "string",
                     "description": "Display name."
+                },
+                "ratePerSec": {
+                    "type": "number",
+                    "description": "Requests per second sent to the destination (0 to 10000); 0 is unlimited."
                 }
             },
             "required": [
@@ -936,6 +940,10 @@
                 "name": {
                     "type": "string",
                     "description": "Display name."
+                },
+                "ratePerSec": {
+                    "type": "number",
+                    "description": "Requests per second sent to the destination (0 to 10000); 0 is unlimited."
                 }
             },
             "requiredInputs": [
@@ -972,6 +980,10 @@
                     "name": {
                         "type": "string",
                         "description": "Display name."
+                    },
+                    "ratePerSec": {
+                        "type": "number",
+                        "description": "Requests per second sent to the destination (0 to 10000); 0 is unlimited."
                     }
                 },
                 "type": "object"
