@@ -43,11 +43,10 @@ func Provider() tfbridge.ProviderInfo {
 			"config_approval": {},
 			// DX-71: the provider registers what it manages in /config/state; the lock follows lock (default
 			// true) and the rows are labelled with the tool, which is pulumi here
+			// (the attribute's description comes from the Terraform schema, which says "Default terraform"; the
+			// Pulumi default below is pulumi)
 			"lock":   {Default: &tfbridge.DefaultInfo{EnvVars: []string{"BIVROTHA_LOCK"}}},
-			"source": {
-				Default: &tfbridge.DefaultInfo{Value: "pulumi", EnvVars: []string{"BIVROTHA_SOURCE"}},
-				Doc:     "Label recorded for the resources in /config/state and shown as \"managed by\"; the part before ':' names the tool (terraform or pulumi). Default pulumi. Env: BIVROTHA_SOURCE.",
-			},
+			"source": {Default: &tfbridge.DefaultInfo{Value: "pulumi", EnvVars: []string{"BIVROTHA_SOURCE"}}},
 		},
 		JavaScript: &tfbridge.JavaScriptInfo{PackageName: "@bivrotha/pulumi", RespectSchemaVersion: true},
 		Python:     &tfbridge.PythonInfo{PackageName: "pulumi_bivrotha", RespectSchemaVersion: true},
