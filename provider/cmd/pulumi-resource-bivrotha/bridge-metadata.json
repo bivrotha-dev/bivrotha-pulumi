@@ -1,6 +1,20 @@
 {
     "auto-aliasing": {
         "resources": {
+            "bivrotha_alert_channel": {
+                "current": "bivrotha:index/alertChannel:AlertChannel"
+            },
+            "bivrotha_api_key": {
+                "current": "bivrotha:index/apiKey:ApiKey",
+                "fields": {
+                    "allowed_ips": {
+                        "maxItemsOne": false
+                    },
+                    "scopes": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "bivrotha_aspect_override": {
                 "current": "bivrotha:index/aspectOverride:AspectOverride",
                 "fields": {
@@ -54,6 +68,14 @@
                     }
                 }
             },
+            "bivrotha_dashboard": {
+                "current": "bivrotha:index/dashboard:Dashboard",
+                "fields": {
+                    "report_ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "bivrotha_destination": {
                 "current": "bivrotha:index/destination:Destination"
             },
@@ -68,6 +90,9 @@
             },
             "bivrotha_handoff": {
                 "current": "bivrotha:index/handoff:Handoff"
+            },
+            "bivrotha_hostname": {
+                "current": "bivrotha:index/hostname:Hostname"
             },
             "bivrotha_identity_rules": {
                 "current": "bivrotha:index/identityRules:IdentityRules",
@@ -87,6 +112,9 @@
             },
             "bivrotha_journey": {
                 "current": "bivrotha:index/journey:Journey"
+            },
+            "bivrotha_journey_settings": {
+                "current": "bivrotha:index/journeySettings:JourneySettings"
             },
             "bivrotha_lookalike_config": {
                 "current": "bivrotha:index/lookalikeConfig:LookalikeConfig",
@@ -162,6 +190,20 @@
             "bivrotha_recommendation_slot": {
                 "current": "bivrotha:index/recommendationSlot:RecommendationSlot"
             },
+            "bivrotha_report": {
+                "current": "bivrotha:index/report:Report"
+            },
+            "bivrotha_retention_policy": {
+                "current": "bivrotha:index/retentionPolicy:RetentionPolicy"
+            },
+            "bivrotha_role": {
+                "current": "bivrotha:index/role:Role",
+                "fields": {
+                    "permissions": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "bivrotha_schema": {
                 "current": "bivrotha:index/schema:Schema"
             },
@@ -203,6 +245,14 @@
                 "current": "bivrotha:index/warehouseModel:WarehouseModel",
                 "fields": {
                     "primary_key": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "bivrotha_webhook": {
+                "current": "bivrotha:index/webhook:Webhook",
+                "fields": {
+                    "events": {
                         "maxItemsOne": false
                     }
                 }
@@ -252,6 +302,8 @@
     "auto-settings": {},
     "default-resource-schema-fixups": {
         "resources": {
+            "bivrotha_alert_channel": {},
+            "bivrotha_api_key": {},
             "bivrotha_aspect_override": {},
             "bivrotha_audience": {},
             "bivrotha_catalog": {},
@@ -261,14 +313,17 @@
             "bivrotha_consent_region_group": {},
             "bivrotha_consent_settings": {},
             "bivrotha_custom_aspect": {},
+            "bivrotha_dashboard": {},
             "bivrotha_destination": {},
             "bivrotha_event_policy": {},
             "bivrotha_experiment": {},
             "bivrotha_flag": {},
             "bivrotha_handoff": {},
+            "bivrotha_hostname": {},
             "bivrotha_identity_rules": {},
             "bivrotha_interest_alias": {},
             "bivrotha_journey": {},
+            "bivrotha_journey_settings": {},
             "bivrotha_lookalike_config": {},
             "bivrotha_lookalike_seed": {},
             "bivrotha_member": {},
@@ -280,6 +335,9 @@
             "bivrotha_profile_panel": {},
             "bivrotha_property": {},
             "bivrotha_recommendation_slot": {},
+            "bivrotha_report": {},
+            "bivrotha_retention_policy": {},
+            "bivrotha_role": {},
             "bivrotha_schema": {},
             "bivrotha_schema_settings": {},
             "bivrotha_sdk_config": {},
@@ -287,7 +345,8 @@
             "bivrotha_transformation": {},
             "bivrotha_warehouse_connection": {},
             "bivrotha_warehouse_export": {},
-            "bivrotha_warehouse_model": {}
+            "bivrotha_warehouse_model": {},
+            "bivrotha_webhook": {}
         }
     }
 }

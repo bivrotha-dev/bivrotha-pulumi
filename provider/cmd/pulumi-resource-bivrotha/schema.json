@@ -193,6 +193,174 @@
         }
     },
     "resources": {
+        "bivrotha:index/alertChannel:AlertChannel": {
+            "properties": {
+                "kind": {
+                    "type": "string",
+                    "description": "`email` or `webhook`."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name the channel is listed by; unset = `\u003ckind\u003e:\u003c8 hex of sha256(target)\u003e`."
+                },
+                "target": {
+                    "type": "string",
+                    "description": "The email address, or the public https webhook URL.",
+                    "secret": true
+                }
+            },
+            "required": [
+                "kind",
+                "target"
+            ],
+            "inputProperties": {
+                "kind": {
+                    "type": "string",
+                    "description": "`email` or `webhook`."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name the channel is listed by; unset = `\u003ckind\u003e:\u003c8 hex of sha256(target)\u003e`."
+                },
+                "target": {
+                    "type": "string",
+                    "description": "The email address, or the public https webhook URL.",
+                    "secret": true
+                }
+            },
+            "requiredInputs": [
+                "kind",
+                "target"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering AlertChannel resources.\n",
+                "properties": {
+                    "kind": {
+                        "type": "string",
+                        "description": "`email` or `webhook`."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Name the channel is listed by; unset = `\u003ckind\u003e:\u003c8 hex of sha256(target)\u003e`."
+                    },
+                    "target": {
+                        "type": "string",
+                        "description": "The email address, or the public https webhook URL.",
+                        "secret": true
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/apiKey:ApiKey": {
+            "properties": {
+                "allowedIps": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "IP addresses or CIDR ranges the key may be used from; empty = any."
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Free text."
+                },
+                "labels": {
+                    "type": "string",
+                    "description": "Labels as JSON (use `jsonencode`)."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The key's name; create adopts the live key of this name."
+                },
+                "scopes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Key scopes (ingest, read, ..., or a `source:`/`tag:` label)."
+                },
+                "testMode": {
+                    "type": "boolean",
+                    "description": "Every call made with the key is a test call."
+                }
+            },
+            "required": [
+                "name",
+                "testMode"
+            ],
+            "inputProperties": {
+                "allowedIps": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "IP addresses or CIDR ranges the key may be used from; empty = any."
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Free text."
+                },
+                "labels": {
+                    "type": "string",
+                    "description": "Labels as JSON (use `jsonencode`)."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The key's name; create adopts the live key of this name."
+                },
+                "scopes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Key scopes (ingest, read, ..., or a `source:`/`tag:` label)."
+                },
+                "testMode": {
+                    "type": "boolean",
+                    "description": "Every call made with the key is a test call."
+                }
+            },
+            "requiredInputs": [
+                "name"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering ApiKey resources.\n",
+                "properties": {
+                    "allowedIps": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "IP addresses or CIDR ranges the key may be used from; empty = any."
+                    },
+                    "description": {
+                        "type": "string",
+                        "description": "Free text."
+                    },
+                    "labels": {
+                        "type": "string",
+                        "description": "Labels as JSON (use `jsonencode`)."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "The key's name; create adopts the live key of this name."
+                    },
+                    "scopes": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Key scopes (ingest, read, ..., or a `source:`/`tag:` label)."
+                    },
+                    "testMode": {
+                        "type": "boolean",
+                        "description": "Every call made with the key is a test call."
+                    }
+                },
+                "type": "object"
+            }
+        },
         "bivrotha:index/aspectOverride:AspectOverride": {
             "properties": {
                 "disabled": {
@@ -1149,6 +1317,72 @@
                 "type": "object"
             }
         },
+        "bivrotha:index/dashboard:Dashboard": {
+            "properties": {
+                "description": {
+                    "type": "string",
+                    "description": "Free text."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Dashboard name (up to 120 characters)."
+                },
+                "reportIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Ids of the reports, in order."
+                }
+            },
+            "required": [
+                "description",
+                "name",
+                "reportIds"
+            ],
+            "inputProperties": {
+                "description": {
+                    "type": "string",
+                    "description": "Free text."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Dashboard name (up to 120 characters)."
+                },
+                "reportIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Ids of the reports, in order."
+                }
+            },
+            "requiredInputs": [
+                "name",
+                "reportIds"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Dashboard resources.\n",
+                "properties": {
+                    "description": {
+                        "type": "string",
+                        "description": "Free text."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Dashboard name (up to 120 characters)."
+                    },
+                    "reportIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Ids of the reports, in order."
+                    }
+                },
+                "type": "object"
+            }
+        },
         "bivrotha:index/destination:Destination": {
             "properties": {
                 "catalogId": {
@@ -1748,6 +1982,81 @@
                 "type": "object"
             }
         },
+        "bivrotha:index/hostname:Hostname": {
+            "properties": {
+                "hostname": {
+                    "type": "string",
+                    "description": "The hostname, e.g. `data.example.com`."
+                },
+                "propertyId": {
+                    "type": "string",
+                    "description": "Property the hostname serves; unset = the org."
+                },
+                "purpose": {
+                    "type": "string",
+                    "description": "What the hostname is for."
+                },
+                "region": {
+                    "type": "string",
+                    "description": "Region the traffic is served from."
+                },
+                "status": {
+                    "type": "string",
+                    "description": "Verification and certificate status, from the provider."
+                }
+            },
+            "required": [
+                "hostname",
+                "status"
+            ],
+            "inputProperties": {
+                "hostname": {
+                    "type": "string",
+                    "description": "The hostname, e.g. `data.example.com`."
+                },
+                "propertyId": {
+                    "type": "string",
+                    "description": "Property the hostname serves; unset = the org."
+                },
+                "purpose": {
+                    "type": "string",
+                    "description": "What the hostname is for."
+                },
+                "region": {
+                    "type": "string",
+                    "description": "Region the traffic is served from."
+                }
+            },
+            "requiredInputs": [
+                "hostname"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Hostname resources.\n",
+                "properties": {
+                    "hostname": {
+                        "type": "string",
+                        "description": "The hostname, e.g. `data.example.com`."
+                    },
+                    "propertyId": {
+                        "type": "string",
+                        "description": "Property the hostname serves; unset = the org."
+                    },
+                    "purpose": {
+                        "type": "string",
+                        "description": "What the hostname is for."
+                    },
+                    "region": {
+                        "type": "string",
+                        "description": "Region the traffic is served from."
+                    },
+                    "status": {
+                        "type": "string",
+                        "description": "Verification and certificate status, from the provider."
+                    }
+                },
+                "type": "object"
+            }
+        },
         "bivrotha:index/identityRules:IdentityRules": {
             "properties": {
                 "limits": {
@@ -1926,6 +2235,57 @@
                     "status": {
                         "type": "string",
                         "description": "draft, live or paused."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/journeySettings:JourneySettings": {
+            "properties": {
+                "frequencyCapMax": {
+                    "type": "number",
+                    "description": "Most messages one person gets in the window; unset (with the window) = no cap."
+                },
+                "frequencyCapPerSecs": {
+                    "type": "number",
+                    "description": "The window, in seconds."
+                },
+                "journeyEvents": {
+                    "type": "boolean",
+                    "description": "`false` stops event-entry journeys, wait_event releases and exit_on for the org."
+                }
+            },
+            "required": [
+                "journeyEvents"
+            ],
+            "inputProperties": {
+                "frequencyCapMax": {
+                    "type": "number",
+                    "description": "Most messages one person gets in the window; unset (with the window) = no cap."
+                },
+                "frequencyCapPerSecs": {
+                    "type": "number",
+                    "description": "The window, in seconds."
+                },
+                "journeyEvents": {
+                    "type": "boolean",
+                    "description": "`false` stops event-entry journeys, wait_event releases and exit_on for the org."
+                }
+            },
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering JourneySettings resources.\n",
+                "properties": {
+                    "frequencyCapMax": {
+                        "type": "number",
+                        "description": "Most messages one person gets in the window; unset (with the window) = no cap."
+                    },
+                    "frequencyCapPerSecs": {
+                        "type": "number",
+                        "description": "The window, in seconds."
+                    },
+                    "journeyEvents": {
+                        "type": "boolean",
+                        "description": "`false` stops event-entry journeys, wait_event releases and exit_on for the org."
                     }
                 },
                 "type": "object"
@@ -2839,6 +3199,219 @@
                 "type": "object"
             }
         },
+        "bivrotha:index/report:Report": {
+            "properties": {
+                "definition": {
+                    "type": "string",
+                    "description": "The report as JSON (use `jsonencode`)."
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Free text."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Report name (up to 120 characters)."
+                },
+                "schedule": {
+                    "type": "string",
+                    "description": "JSON `{...}` of when and to whom the report is emailed; unset = never."
+                }
+            },
+            "required": [
+                "definition",
+                "description",
+                "name"
+            ],
+            "inputProperties": {
+                "definition": {
+                    "type": "string",
+                    "description": "The report as JSON (use `jsonencode`)."
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Free text."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Report name (up to 120 characters)."
+                },
+                "schedule": {
+                    "type": "string",
+                    "description": "JSON `{...}` of when and to whom the report is emailed; unset = never."
+                }
+            },
+            "requiredInputs": [
+                "definition",
+                "name"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Report resources.\n",
+                "properties": {
+                    "definition": {
+                        "type": "string",
+                        "description": "The report as JSON (use `jsonencode`)."
+                    },
+                    "description": {
+                        "type": "string",
+                        "description": "Free text."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Report name (up to 120 characters)."
+                    },
+                    "schedule": {
+                        "type": "string",
+                        "description": "JSON `{...}` of when and to whom the report is emailed; unset = never."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/retentionPolicy:RetentionPolicy": {
+            "properties": {
+                "days": {
+                    "type": "number",
+                    "description": "Days to keep matching events (1 or more)."
+                },
+                "eventName": {
+                    "type": "string",
+                    "description": "Event the policy covers; unset = any."
+                },
+                "propertyId": {
+                    "type": "string",
+                    "description": "Property id; unset = any."
+                },
+                "purpose": {
+                    "type": "string",
+                    "description": "Purpose (analytics, advertising, personalization, recommendations, measurement, research, security, clean_room); unset = any."
+                },
+                "region": {
+                    "type": "string",
+                    "description": "Visitor region: a group (EU, EEA, UK), a country (DE) or a subdivision (CA-QC); unset = any."
+                }
+            },
+            "required": [
+                "days"
+            ],
+            "inputProperties": {
+                "days": {
+                    "type": "number",
+                    "description": "Days to keep matching events (1 or more)."
+                },
+                "eventName": {
+                    "type": "string",
+                    "description": "Event the policy covers; unset = any."
+                },
+                "propertyId": {
+                    "type": "string",
+                    "description": "Property id; unset = any."
+                },
+                "purpose": {
+                    "type": "string",
+                    "description": "Purpose (analytics, advertising, personalization, recommendations, measurement, research, security, clean_room); unset = any."
+                },
+                "region": {
+                    "type": "string",
+                    "description": "Visitor region: a group (EU, EEA, UK), a country (DE) or a subdivision (CA-QC); unset = any."
+                }
+            },
+            "requiredInputs": [
+                "days"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering RetentionPolicy resources.\n",
+                "properties": {
+                    "days": {
+                        "type": "number",
+                        "description": "Days to keep matching events (1 or more)."
+                    },
+                    "eventName": {
+                        "type": "string",
+                        "description": "Event the policy covers; unset = any."
+                    },
+                    "propertyId": {
+                        "type": "string",
+                        "description": "Property id; unset = any."
+                    },
+                    "purpose": {
+                        "type": "string",
+                        "description": "Purpose (analytics, advertising, personalization, recommendations, measurement, research, security, clean_room); unset = any."
+                    },
+                    "region": {
+                        "type": "string",
+                        "description": "Visitor region: a group (EU, EEA, UK), a country (DE) or a subdivision (CA-QC); unset = any."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/role:Role": {
+            "properties": {
+                "description": {
+                    "type": "string",
+                    "description": "Free text."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Role name; members hold it as `custom:\u003cname\u003e`. Changing it recreates the role."
+                },
+                "permissions": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Permission names (e.g. `data.read`)."
+                }
+            },
+            "required": [
+                "description",
+                "name",
+                "permissions"
+            ],
+            "inputProperties": {
+                "description": {
+                    "type": "string",
+                    "description": "Free text."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Role name; members hold it as `custom:\u003cname\u003e`. Changing it recreates the role."
+                },
+                "permissions": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Permission names (e.g. `data.read`)."
+                }
+            },
+            "requiredInputs": [
+                "name",
+                "permissions"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Role resources.\n",
+                "properties": {
+                    "description": {
+                        "type": "string",
+                        "description": "Free text."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Role name; members hold it as `custom:\u003cname\u003e`. Changing it recreates the role."
+                    },
+                    "permissions": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Permission names (e.g. `data.read`)."
+                    }
+                },
+                "type": "object"
+            }
+        },
         "bivrotha:index/schema:Schema": {
             "properties": {
                 "defaultSharing": {
@@ -3629,6 +4202,95 @@
                     "watermarkColumn": {
                         "type": "string",
                         "description": "Incremental sync column."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "bivrotha:index/webhook:Webhook": {
+            "properties": {
+                "description": {
+                    "type": "string",
+                    "description": "Free text."
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Delivery on or off."
+                },
+                "events": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Event patterns to deliver, e.g. `config.*` or `*`."
+                },
+                "secret": {
+                    "type": "string",
+                    "description": "Signing secret, shown once at create.",
+                    "secret": true
+                },
+                "url": {
+                    "type": "string",
+                    "description": "The https endpoint. Changing it recreates the webhook."
+                }
+            },
+            "required": [
+                "enabled",
+                "events",
+                "secret",
+                "url"
+            ],
+            "inputProperties": {
+                "description": {
+                    "type": "string",
+                    "description": "Free text."
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Delivery on or off."
+                },
+                "events": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Event patterns to deliver, e.g. `config.*` or `*`."
+                },
+                "url": {
+                    "type": "string",
+                    "description": "The https endpoint. Changing it recreates the webhook."
+                }
+            },
+            "requiredInputs": [
+                "events",
+                "url"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Webhook resources.\n",
+                "properties": {
+                    "description": {
+                        "type": "string",
+                        "description": "Free text."
+                    },
+                    "enabled": {
+                        "type": "boolean",
+                        "description": "Delivery on or off."
+                    },
+                    "events": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Event patterns to deliver, e.g. `config.*` or `*`."
+                    },
+                    "secret": {
+                        "type": "string",
+                        "description": "Signing secret, shown once at create.",
+                        "secret": true
+                    },
+                    "url": {
+                        "type": "string",
+                        "description": "The https endpoint. Changing it recreates the webhook."
                     }
                 },
                 "type": "object"
