@@ -4489,6 +4489,42 @@
                 "type": "object"
             }
         },
+        "bivrotha:index/getCatalogOwners:getCatalogOwners": {
+            "inputs": {
+                "description": "A collection of arguments for invoking getCatalogOwners.\n",
+                "properties": {
+                    "catalog": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "outputs": {
+                "description": "A collection of values returned by getCatalogOwners.\n",
+                "properties": {
+                    "catalog": {
+                        "type": "string"
+                    },
+                    "items": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "total": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "items",
+                    "total"
+                ],
+                "type": "object"
+            }
+        },
         "bivrotha:index/getCatalogs:getCatalogs": {
             "outputs": {
                 "description": "A collection of values returned by getCatalogs.\n",
