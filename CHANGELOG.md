@@ -13,6 +13,9 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 ### Added
 
 - The package registers each resource it manages in the config safety net (`PUT /api/v1/config/state`, `source` `pulumi`), so locks (`409 managed_by_code`, "Managed by Pulumi"), approvals and drift marks apply to Pulumi-managed resources. New provider config `lock` (default `true`, env `BIVROTHA_LOCK`) and `source` (default `pulumi`, env `BIVROTHA_SOURCE`).
+- `ConnectorInbound` (from `bivrotha_connector_inbound`): the inbound mapping of a signed-envelope source. The schema is regenerated with `make tfgen`.
+
+### Added
 
 - `PropertyAppClients` (from `bivrotha_property_app_clients`): a property's native apps (`appClients`) and what a public-key call with no Origin must prove (`appWriteMode`: `open`, `visitor_token`, `attested`).
 

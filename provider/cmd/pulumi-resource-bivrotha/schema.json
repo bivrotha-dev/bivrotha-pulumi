@@ -815,6 +815,87 @@
                 "type": "object"
             }
         },
+        "bivrotha:index/connectorInbound:ConnectorInbound": {
+            "properties": {
+                "connector": {
+                    "type": "string",
+                    "description": "A signed-envelope integration id from the catalog, or envelope for an organization's own catalog entry."
+                },
+                "inbound": {
+                    "type": "string",
+                    "description": "Rules as JSON (use jsonencode): `\u003cobject\u003e.\u003cverb\u003e` to {event, identify?, traits?, interests?}, at most 200. A rule that is not listed is removed from the source."
+                },
+                "sourceKey": {
+                    "type": "string",
+                    "description": "The source's key (registered with bivrotha_connector_source)."
+                },
+                "trustPersonId": {
+                    "type": "boolean",
+                    "description": "true: person.id is the shared person key and the account id; false: it is scoped to this source. Left unset, the source keeps its setting."
+                },
+                "unmapped": {
+                    "type": "string",
+                    "description": "drop counts and ignores a type no rule takes; keep stores it as the event `\u003cobject\u003e_\u003cverb\u003e` with attributes.source_type and attributes.unmapped."
+                }
+            },
+            "required": [
+                "connector",
+                "sourceKey",
+                "unmapped"
+            ],
+            "inputProperties": {
+                "connector": {
+                    "type": "string",
+                    "description": "A signed-envelope integration id from the catalog, or envelope for an organization's own catalog entry."
+                },
+                "inbound": {
+                    "type": "string",
+                    "description": "Rules as JSON (use jsonencode): `\u003cobject\u003e.\u003cverb\u003e` to {event, identify?, traits?, interests?}, at most 200. A rule that is not listed is removed from the source."
+                },
+                "sourceKey": {
+                    "type": "string",
+                    "description": "The source's key (registered with bivrotha_connector_source)."
+                },
+                "trustPersonId": {
+                    "type": "boolean",
+                    "description": "true: person.id is the shared person key and the account id; false: it is scoped to this source. Left unset, the source keeps its setting."
+                },
+                "unmapped": {
+                    "type": "string",
+                    "description": "drop counts and ignores a type no rule takes; keep stores it as the event `\u003cobject\u003e_\u003cverb\u003e` with attributes.source_type and attributes.unmapped."
+                }
+            },
+            "requiredInputs": [
+                "connector",
+                "sourceKey"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering ConnectorInbound resources.\n",
+                "properties": {
+                    "connector": {
+                        "type": "string",
+                        "description": "A signed-envelope integration id from the catalog, or envelope for an organization's own catalog entry."
+                    },
+                    "inbound": {
+                        "type": "string",
+                        "description": "Rules as JSON (use jsonencode): `\u003cobject\u003e.\u003cverb\u003e` to {event, identify?, traits?, interests?}, at most 200. A rule that is not listed is removed from the source."
+                    },
+                    "sourceKey": {
+                        "type": "string",
+                        "description": "The source's key (registered with bivrotha_connector_source)."
+                    },
+                    "trustPersonId": {
+                        "type": "boolean",
+                        "description": "true: person.id is the shared person key and the account id; false: it is scoped to this source. Left unset, the source keeps its setting."
+                    },
+                    "unmapped": {
+                        "type": "string",
+                        "description": "drop counts and ignores a type no rule takes; keep stores it as the event `\u003cobject\u003e_\u003cverb\u003e` with attributes.source_type and attributes.unmapped."
+                    }
+                },
+                "type": "object"
+            }
+        },
         "bivrotha:index/connectorSource:ConnectorSource": {
             "properties": {
                 "apiToken": {
