@@ -792,6 +792,13 @@
         },
         "bivrotha:index/consentSettings:ConsentSettings": {
             "properties": {
+                "acknowledge": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Guard rails you accept, for example [\"gpc_below_required\"]: needed to save a row for the US, a US subdivision or a group with US subdivisions that honours GPC for fewer purposes than the built-in three. Sent with every write; not read back."
+                },
                 "cmpWithdrawal": {
                     "type": "string",
                     "description": "What a full withdrawal relayed by the consent platform does: revoke (default; withdraws consent and what was derived from it) or erase (also tombstones the person and deletes the raw events). A change that denies only some purposes never erases."
@@ -806,7 +813,7 @@
                 },
                 "regions": {
                     "type": "string",
-                    "description": "JSON list of {region, mode (opt_in|opt_out), defaultPurposes, honorGpc, honorDnt, verifyConsentRef}; give every field so it reads back equal."
+                    "description": "JSON list of {region, mode (opt_in|opt_out), defaultPurposes, honorGpc, honorDnt, gpcRemoves, dntRemoves, verifyConsentRef}; give every field so it reads back equal. gpcRemoves and dntRemoves list the purposes a GPC or DNT signal removes: leave them out for the built-in three (advertising, clean_room, research), and never list the built-in three explicitly or the plan keeps showing a difference. security is refused."
                 },
                 "version": {
                     "type": "string",
@@ -821,6 +828,13 @@
                 "version"
             ],
             "inputProperties": {
+                "acknowledge": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Guard rails you accept, for example [\"gpc_below_required\"]: needed to save a row for the US, a US subdivision or a group with US subdivisions that honours GPC for fewer purposes than the built-in three. Sent with every write; not read back."
+                },
                 "cmpWithdrawal": {
                     "type": "string",
                     "description": "What a full withdrawal relayed by the consent platform does: revoke (default; withdraws consent and what was derived from it) or erase (also tombstones the person and deletes the raw events). A change that denies only some purposes never erases."
@@ -835,7 +849,7 @@
                 },
                 "regions": {
                     "type": "string",
-                    "description": "JSON list of {region, mode (opt_in|opt_out), defaultPurposes, honorGpc, honorDnt, verifyConsentRef}; give every field so it reads back equal."
+                    "description": "JSON list of {region, mode (opt_in|opt_out), defaultPurposes, honorGpc, honorDnt, gpcRemoves, dntRemoves, verifyConsentRef}; give every field so it reads back equal. gpcRemoves and dntRemoves list the purposes a GPC or DNT signal removes: leave them out for the built-in three (advertising, clean_room, research), and never list the built-in three explicitly or the plan keeps showing a difference. security is refused."
                 }
             },
             "requiredInputs": [
@@ -845,6 +859,13 @@
             "stateInputs": {
                 "description": "Input properties used for looking up and filtering ConsentSettings resources.\n",
                 "properties": {
+                    "acknowledge": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Guard rails you accept, for example [\"gpc_below_required\"]: needed to save a row for the US, a US subdivision or a group with US subdivisions that honours GPC for fewer purposes than the built-in three. Sent with every write; not read back."
+                    },
                     "cmpWithdrawal": {
                         "type": "string",
                         "description": "What a full withdrawal relayed by the consent platform does: revoke (default; withdraws consent and what was derived from it) or erase (also tombstones the person and deletes the raw events). A change that denies only some purposes never erases."
@@ -859,7 +880,7 @@
                     },
                     "regions": {
                         "type": "string",
-                        "description": "JSON list of {region, mode (opt_in|opt_out), defaultPurposes, honorGpc, honorDnt, verifyConsentRef}; give every field so it reads back equal."
+                        "description": "JSON list of {region, mode (opt_in|opt_out), defaultPurposes, honorGpc, honorDnt, gpcRemoves, dntRemoves, verifyConsentRef}; give every field so it reads back equal. gpcRemoves and dntRemoves list the purposes a GPC or DNT signal removes: leave them out for the built-in three (advertising, clean_room, research), and never list the built-in three explicitly or the plan keeps showing a difference. security is refused."
                     },
                     "version": {
                         "type": "string",
