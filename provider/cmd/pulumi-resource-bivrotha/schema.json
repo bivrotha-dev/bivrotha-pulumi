@@ -743,6 +743,48 @@
                 "type": "object"
             }
         },
+        "bivrotha:index/catalogTriggers:CatalogTriggers": {
+            "properties": {
+                "subjectCap": {
+                    "type": "string",
+                    "description": "Most events of all triggers together per person: {max, perSecs}. Default 5 a day. Use jsonencode."
+                },
+                "triggers": {
+                    "type": "string",
+                    "description": "Trigger name -> {enabled (required), catalogs, interactions, windowDays, minDropPct (item_price_dropped only), purpose, cap {max, perSecs}}. Use jsonencode."
+                }
+            },
+            "required": [
+                "triggers"
+            ],
+            "inputProperties": {
+                "subjectCap": {
+                    "type": "string",
+                    "description": "Most events of all triggers together per person: {max, perSecs}. Default 5 a day. Use jsonencode."
+                },
+                "triggers": {
+                    "type": "string",
+                    "description": "Trigger name -> {enabled (required), catalogs, interactions, windowDays, minDropPct (item_price_dropped only), purpose, cap {max, perSecs}}. Use jsonencode."
+                }
+            },
+            "requiredInputs": [
+                "triggers"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering CatalogTriggers resources.\n",
+                "properties": {
+                    "subjectCap": {
+                        "type": "string",
+                        "description": "Most events of all triggers together per person: {max, perSecs}. Default 5 a day. Use jsonencode."
+                    },
+                    "triggers": {
+                        "type": "string",
+                        "description": "Trigger name -> {enabled (required), catalogs, interactions, windowDays, minDropPct (item_price_dropped only), purpose, cap {max, perSecs}}. Use jsonencode."
+                    }
+                },
+                "type": "object"
+            }
+        },
         "bivrotha:index/computedTrait:ComputedTrait": {
             "properties": {
                 "agg": {
