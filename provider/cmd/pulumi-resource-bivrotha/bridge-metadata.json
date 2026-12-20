@@ -270,6 +270,9 @@
             "bivrotha_audiences": {
                 "current": "bivrotha:index/getAudiences:getAudiences"
             },
+            "bivrotha_catalog_owners": {
+                "current": "bivrotha:index/getCatalogOwners:getCatalogOwners"
+            },
             "bivrotha_catalogs": {
                 "current": "bivrotha:index/getCatalogs:getCatalogs"
             },
