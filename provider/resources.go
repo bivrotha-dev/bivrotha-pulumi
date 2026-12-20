@@ -41,6 +41,10 @@ func Provider() tfbridge.ProviderInfo {
 			// approved config approval id, sent as x-config-approval (CFG-8); config_approval is an alias
 			"approval_id":     {Default: &tfbridge.DefaultInfo{EnvVars: []string{"BIVROTHA_CONFIG_APPROVAL"}}},
 			"config_approval": {},
+			// DX-71: the provider registers what it manages in /config/state; the lock follows lock (default
+			// true) and the rows are labelled with the tool, which is pulumi here
+			"lock":   {Default: &tfbridge.DefaultInfo{EnvVars: []string{"BIVROTHA_LOCK"}}},
+			"source": {Default: &tfbridge.DefaultInfo{Value: "pulumi", EnvVars: []string{"BIVROTHA_SOURCE"}}},
 		},
 		JavaScript: &tfbridge.JavaScriptInfo{PackageName: "@bivrotha/pulumi", RespectSchemaVersion: true},
 		Python:     &tfbridge.PythonInfo{PackageName: "pulumi_bivrotha", RespectSchemaVersion: true},

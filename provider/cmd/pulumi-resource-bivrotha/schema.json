@@ -79,6 +79,15 @@
                     ]
                 }
             },
+            "lock": {
+                "type": "boolean",
+                "description": "Whether the resources this provider manages are locked against edits in the dashboard (409 managed_by_code). Default true. Env: BIVROTHA_LOCK.",
+                "defaultInfo": {
+                    "environment": [
+                        "BIVROTHA_LOCK"
+                    ]
+                }
+            },
             "org": {
                 "type": "string",
                 "description": "Organization id (UUID) all resources are scoped to. Env: BIVROTHA_ORG (NET_ORG is a deprecated alias).",
@@ -86,6 +95,16 @@
                     "environment": [
                         "BIVROTHA_ORG",
                         "NET_ORG"
+                    ]
+                }
+            },
+            "source": {
+                "type": "string",
+                "description": "Label recorded for the resources in /config/state and shown as \"managed by\"; the part before ':' names the tool (terraform or pulumi). Default terraform. Env: BIVROTHA_SOURCE.",
+                "default": "pulumi",
+                "defaultInfo": {
+                    "environment": [
+                        "BIVROTHA_SOURCE"
                     ]
                 }
             },
@@ -122,9 +141,17 @@
                 "type": "string",
                 "description": "Set to \"prod\" to allow flag writes to prod properties (sent as x-confirm-environment). Env: BIVROTHA_CONFIRM_ENV."
             },
+            "lock": {
+                "type": "boolean",
+                "description": "Whether the resources this provider manages are locked against edits in the dashboard (409 managed_by_code). Default true. Env: BIVROTHA_LOCK."
+            },
             "org": {
                 "type": "string",
                 "description": "Organization id (UUID) all resources are scoped to. Env: BIVROTHA_ORG (NET_ORG is a deprecated alias)."
+            },
+            "source": {
+                "type": "string",
+                "description": "Label recorded for the resources in /config/state and shown as \"managed by\"; the part before ':' names the tool (terraform or pulumi). Default terraform. Env: BIVROTHA_SOURCE."
             },
             "token": {
                 "type": "string",
@@ -165,6 +192,15 @@
                     ]
                 }
             },
+            "lock": {
+                "type": "boolean",
+                "description": "Whether the resources this provider manages are locked against edits in the dashboard (409 managed_by_code). Default true. Env: BIVROTHA_LOCK.",
+                "defaultInfo": {
+                    "environment": [
+                        "BIVROTHA_LOCK"
+                    ]
+                }
+            },
             "org": {
                 "type": "string",
                 "description": "Organization id (UUID) all resources are scoped to. Env: BIVROTHA_ORG (NET_ORG is a deprecated alias).",
@@ -172,6 +208,16 @@
                     "environment": [
                         "BIVROTHA_ORG",
                         "NET_ORG"
+                    ]
+                }
+            },
+            "source": {
+                "type": "string",
+                "description": "Label recorded for the resources in /config/state and shown as \"managed by\"; the part before ':' names the tool (terraform or pulumi). Default terraform. Env: BIVROTHA_SOURCE.",
+                "default": "pulumi",
+                "defaultInfo": {
+                    "environment": [
+                        "BIVROTHA_SOURCE"
                     ]
                 }
             },
