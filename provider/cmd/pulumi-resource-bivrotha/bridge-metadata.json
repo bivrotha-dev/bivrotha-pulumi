@@ -197,7 +197,12 @@
                 "current": "bivrotha:index/warehouseConnection:WarehouseConnection"
             },
             "bivrotha_warehouse_export": {
-                "current": "bivrotha:index/warehouseExport:WarehouseExport"
+                "current": "bivrotha:index/warehouseExport:WarehouseExport",
+                "fields": {
+                    "include": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "bivrotha_warehouse_model": {
                 "current": "bivrotha:index/warehouseModel:WarehouseModel",
