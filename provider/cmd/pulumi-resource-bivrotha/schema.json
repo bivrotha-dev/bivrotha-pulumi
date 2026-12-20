@@ -1153,7 +1153,7 @@
                 },
                 "regions": {
                     "type": "string",
-                    "description": "JSON list of {region, mode (opt_in|opt_out), defaultPurposes, honorGpc, honorDnt, gpcRemoves, dntRemoves, verifyConsentRef}; give every field so it reads back equal. gpcRemoves and dntRemoves list the purposes a GPC or DNT signal removes: leave them out for the built-in three (advertising, clean_room, research), and never list the built-in three explicitly or the plan keeps showing a difference. security is refused."
+                    "description": "JSON list of {region, mode (opt_in|opt_out), defaultPurposes, honorGpc, honorDnt, gpcRemoves, dntRemoves, purposeBasis, verifyConsentRef}; give every field so it reads back equal. gpcRemoves and dntRemoves list the purposes a GPC or DNT signal removes: leave them out for the built-in three (advertising, clean_room, research), and never list the built-in three explicitly or the plan keeps showing a difference. security is refused. purposeBasis (CS-2) maps a purpose to legitimate_interest or contract, for analytics, personalization, recommendations and measurement only: an event for it is kept with no receipt unless the person denied it; leave it out for consent everywhere (advertising, research, clean_room and messaging are refused: basis_requires_consent). You, as controller, own the lawful-basis assessment."
                 },
                 "version": {
                     "type": "string",
@@ -1189,7 +1189,7 @@
                 },
                 "regions": {
                     "type": "string",
-                    "description": "JSON list of {region, mode (opt_in|opt_out), defaultPurposes, honorGpc, honorDnt, gpcRemoves, dntRemoves, verifyConsentRef}; give every field so it reads back equal. gpcRemoves and dntRemoves list the purposes a GPC or DNT signal removes: leave them out for the built-in three (advertising, clean_room, research), and never list the built-in three explicitly or the plan keeps showing a difference. security is refused."
+                    "description": "JSON list of {region, mode (opt_in|opt_out), defaultPurposes, honorGpc, honorDnt, gpcRemoves, dntRemoves, purposeBasis, verifyConsentRef}; give every field so it reads back equal. gpcRemoves and dntRemoves list the purposes a GPC or DNT signal removes: leave them out for the built-in three (advertising, clean_room, research), and never list the built-in three explicitly or the plan keeps showing a difference. security is refused. purposeBasis (CS-2) maps a purpose to legitimate_interest or contract, for analytics, personalization, recommendations and measurement only: an event for it is kept with no receipt unless the person denied it; leave it out for consent everywhere (advertising, research, clean_room and messaging are refused: basis_requires_consent). You, as controller, own the lawful-basis assessment."
                 }
             },
             "requiredInputs": [
@@ -1220,7 +1220,7 @@
                     },
                     "regions": {
                         "type": "string",
-                        "description": "JSON list of {region, mode (opt_in|opt_out), defaultPurposes, honorGpc, honorDnt, gpcRemoves, dntRemoves, verifyConsentRef}; give every field so it reads back equal. gpcRemoves and dntRemoves list the purposes a GPC or DNT signal removes: leave them out for the built-in three (advertising, clean_room, research), and never list the built-in three explicitly or the plan keeps showing a difference. security is refused."
+                        "description": "JSON list of {region, mode (opt_in|opt_out), defaultPurposes, honorGpc, honorDnt, gpcRemoves, dntRemoves, purposeBasis, verifyConsentRef}; give every field so it reads back equal. gpcRemoves and dntRemoves list the purposes a GPC or DNT signal removes: leave them out for the built-in three (advertising, clean_room, research), and never list the built-in three explicitly or the plan keeps showing a difference. security is refused. purposeBasis (CS-2) maps a purpose to legitimate_interest or contract, for analytics, personalization, recommendations and measurement only: an event for it is kept with no receipt unless the person denied it; leave it out for consent everywhere (advertising, research, clean_room and messaging are refused: basis_requires_consent). You, as controller, own the lawful-basis assessment."
                     },
                     "version": {
                         "type": "string",
