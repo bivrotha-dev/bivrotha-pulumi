@@ -2715,6 +2715,10 @@
                     "type": "string",
                     "description": "Default strategy."
                 },
+                "timeoutMs": {
+                    "type": "number",
+                    "description": "Default deadline in milliseconds, 20-5000. A request's own timeoutMs wins."
+                },
                 "variantStrategies": {
                     "type": "string",
                     "description": "Variant key \u003e strategy, as JSON."
@@ -2758,6 +2762,10 @@
                     "type": "string",
                     "description": "Default strategy."
                 },
+                "timeoutMs": {
+                    "type": "number",
+                    "description": "Default deadline in milliseconds, 20-5000. A request's own timeoutMs wins."
+                },
                 "variantStrategies": {
                     "type": "string",
                     "description": "Variant key \u003e strategy, as JSON."
@@ -2796,6 +2804,10 @@
                     "strategy": {
                         "type": "string",
                         "description": "Default strategy."
+                    },
+                    "timeoutMs": {
+                        "type": "number",
+                        "description": "Default deadline in milliseconds, 20-5000. A request's own timeoutMs wins."
                     },
                     "variantStrategies": {
                         "type": "string",
