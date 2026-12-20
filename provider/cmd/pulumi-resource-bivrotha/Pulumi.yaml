@@ -1,0 +1,3 @@
+name: bivrotha
+description: A Pulumi resource provider for bivrotha.
+language: schema
