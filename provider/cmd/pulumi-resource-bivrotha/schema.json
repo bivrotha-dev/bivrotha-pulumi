@@ -601,6 +601,14 @@
                     "type": "string",
                     "description": "What the catalog holds."
                 },
+                "derivedFrom": {
+                    "type": "string",
+                    "description": "RC-113: the name of a catalog this one is derived from: its items are one per group of the source's items (set groupBy too), rebuilt by the catalog job within 15 minutes of a change, and the recommend strategies work on them. The source must exist and not be derived itself. Changing it empties the catalog and rebuilds it; removing it makes the catalog ordinary again and keeps its items. A derived catalog refuses feeds, imports and replace (409 derived_catalog)."
+                },
+                "groupBy": {
+                    "type": "string",
+                    "description": "RC-113: the field of the source's items whose value is a group, one derived item each: owner, brand, category or attributes.<key>. Set together with derivedFrom."
+                },
                 "name": {
                     "type": "string",
                     "description": "Catalog name (^[a-z0-9][a-z0-9_-]{0,63}$)."
@@ -615,6 +623,14 @@
                     "type": "string",
                     "description": "What the catalog holds."
                 },
+                "derivedFrom": {
+                    "type": "string",
+                    "description": "RC-113: the name of a catalog this one is derived from: its items are one per group of the source's items (set groupBy too), rebuilt by the catalog job within 15 minutes of a change, and the recommend strategies work on them. The source must exist and not be derived itself. Changing it empties the catalog and rebuilds it; removing it makes the catalog ordinary again and keeps its items. A derived catalog refuses feeds, imports and replace (409 derived_catalog)."
+                },
+                "groupBy": {
+                    "type": "string",
+                    "description": "RC-113: the field of the source's items whose value is a group, one derived item each: owner, brand, category or attributes.<key>. Set together with derivedFrom."
+                },
                 "name": {
                     "type": "string",
                     "description": "Catalog name (^[a-z0-9][a-z0-9_-]{0,63}$)."
@@ -626,6 +642,14 @@
                     "description": {
                         "type": "string",
                         "description": "What the catalog holds."
+                    },
+                    "derivedFrom": {
+                        "type": "string",
+                        "description": "RC-113: the name of a catalog this one is derived from: its items are one per group of the source's items (set groupBy too), rebuilt by the catalog job within 15 minutes of a change, and the recommend strategies work on them. The source must exist and not be derived itself. Changing it empties the catalog and rebuilds it; removing it makes the catalog ordinary again and keeps its items. A derived catalog refuses feeds, imports and replace (409 derived_catalog)."
+                    },
+                    "groupBy": {
+                        "type": "string",
+                        "description": "RC-113: the field of the source's items whose value is a group, one derived item each: owner, brand, category or attributes.<key>. Set together with derivedFrom."
                     },
                     "name": {
                         "type": "string",
