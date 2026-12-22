@@ -15,6 +15,9 @@
             "bivrotha_alert_rule": {
                 "current": "bivrotha:index/alertRule:AlertRule"
             },
+            "bivrotha_analytics_dimension": {
+                "current": "bivrotha:index/analyticsDimension:AnalyticsDimension"
+            },
             "bivrotha_analytics_dimensions": {
                 "current": "bivrotha:index/analyticsDimensions:AnalyticsDimensions"
             },
@@ -742,6 +745,7 @@
             "bivrotha_account_export_schedule": {},
             "bivrotha_alert_channel": {},
             "bivrotha_alert_rule": {},
+            "bivrotha_analytics_dimension": {},
             "bivrotha_analytics_dimensions": {},
             "bivrotha_analytics_monitor": {},
             "bivrotha_analytics_settings": {},
