@@ -8,7 +8,7 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 
 - `AspectOverride` (from `bivrotha_aspect_override`): disable, relabel or re-purpose a standard aspect for the org.
 
-## [Unreleased]
+## [0.5.0] - 2026-12-22
 
 ### Added
 
