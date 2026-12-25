@@ -57,7 +57,7 @@ func Provider() tfbridge.ProviderInfo {
 		},
 		CSharp: &tfbridge.CSharpInfo{RootNamespace: "Bivrotha.Pulumi", RespectSchemaVersion: true},
 	}
-	// bivrotha_flag -> bivrotha:index:Flag, and so on for every resource and data source.
+	// bivrotha_audience -> bivrotha:index:Audience, and so on for every resource and data source.
 	p.MustComputeTokens(tokens.SingleModule("bivrotha_", "index", tokens.MakeStandard("bivrotha")))
 	p.MustApplyAutoAliases()
 	p.SetAutonaming(255, "-")
