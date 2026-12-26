@@ -1,5 +1,7 @@
 # Bivrotha Pulumi provider
 
+> **Status: maintained, not developed.** It keeps working and gets fixes; no new features are planned.
+
 Manage Bivrotha as code with Pulumi. The package is generated from the Terraform provider with pulumi-terraform-bridge, so the two cover the same resources. Which `bivrotha apply` YAML kind each resource matches is in [config coverage](https://bivrotha.com/docs/reference/config-coverage).
 
 <!-- facts:terraform-coverage:pulumi:start -->
